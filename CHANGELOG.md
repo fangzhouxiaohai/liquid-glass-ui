@@ -12,7 +12,7 @@
 - 官网 `website/`：快速接入文档与全部组件示例，界面直接使用本库渲染；部署于 https://liquid-glass.xingmasoft.com/
 - 新主题令牌 `--lg-field-fill`、`--lg-skeleton-base`、`--lg-skeleton-shine`：凹槽控件与骨架屏在深浅主题下均形成清晰边界
 - `tests/run-acceptance.mjs` 增加 9 项画廊交互检查（共 31 项）；`tests/capture-shots.mjs` 增加 5 张截图（共 22 张）
-- `tests/website-smoke.mjs` 官网冒烟脚本（20 项检查）；官网截图 2 张入 `效果图/`（共 24 张）
+- `tests/website-smoke.mjs` 官网冒烟脚本（20 项检查）；官网截图 2 张与线上首屏 1 张入 `效果图/`（共 25 张）
 
 ### 调整
 
