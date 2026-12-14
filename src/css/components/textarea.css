@@ -1,0 +1,68 @@
+/**
+ * 多行文本域组件
+ * 结构：textarea.lg-textarea（可附加 .lg-textarea--auto 高度自适应提示）
+ * 与输入框同一玻璃凹槽语系；底部可挂字数计数 .lg-textarea-counter。
+ */
+
+.lg-textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  padding: var(--lg-space-3) var(--lg-space-4);
+  border-radius: var(--lg-radius-sm);
+  border: 1.5px solid rgba(255, 255, 255, calc(var(--lg-edge-light) * 0.9));
+  background: var(--lg-field-fill);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.6)),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+  color: var(--lg-color-text);
+  font: inherit;
+  font-size: var(--lg-font-size-md);
+  line-height: 1.55;
+  resize: vertical;
+  transition:
+    border-color var(--lg-duration-fast) var(--lg-ease-standard),
+    box-shadow var(--lg-duration-base) var(--lg-ease-out),
+    background-color var(--lg-duration-fast) var(--lg-ease-standard);
+}
+
+.lg-textarea::placeholder {
+  color: var(--lg-color-text-secondary);
+  opacity: 0.7;
+}
+
+.lg-textarea:hover {
+  border-color: rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.4));
+}
+
+.lg-textarea:focus {
+  outline: none;
+  border-color: var(--lg-color-accent);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.6)),
+    0 0 0 4px var(--lg-color-accent-soft),
+    0 6px 20px -8px color-mix(in srgb, var(--lg-color-accent) 45%, transparent);
+}
+
+.lg-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lg-textarea[aria-invalid="true"],
+.lg-textarea--error {
+  border-color: var(--lg-color-danger);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lg-color-danger) 18%, transparent);
+}
+
+/* 字数计数：与文本域同列右对齐 */
+.lg-textarea-counter {
+  display: block;
+  margin-top: var(--lg-space-2);
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-xs);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

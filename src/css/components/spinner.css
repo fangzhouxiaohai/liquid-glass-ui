@@ -1,0 +1,54 @@
+/**
+ * 加载器组件
+ * 液态玻璃环：透明轨道 + 强调色弧段旋转，弧段两端渐隐模拟液态拖尾
+ */
+
+.lg-spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0%,
+      color-mix(in srgb, var(--lg-color-accent) 15%, transparent) 25%,
+      var(--lg-color-accent) 78%,
+      transparent 100%
+    );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  animation: lg-spin 0.9s linear infinite;
+}
+
+.lg-spinner--sm { width: 18px; height: 18px; }
+.lg-spinner--lg { width: 44px; height: 44px; }
+
+/* 玻璃底盘款：旋转弧叠在静态玻璃环上 */
+.lg-spinner--glass {
+  position: relative;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+.lg-spinner--glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lg-color-surface) 40%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+}
+.lg-spinner--glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, transparent 0%, transparent 55%, var(--lg-color-accent) 92%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  animation: lg-spin 0.9s linear infinite;
+}

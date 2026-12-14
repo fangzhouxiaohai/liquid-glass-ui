@@ -1,0 +1,65 @@
+/**
+ * 表格组件
+ * 结构：.lg-table-wrap > table.lg-table > thead/tbody
+ * 外层玻璃容器承载圆角与阴影；表头强调底色；行悬停提亮。
+ * --striped 斑马纹；--compact 紧凑行高。
+ */
+
+.lg-table-wrap {
+  border-radius: var(--lg-radius-md);
+  background: color-mix(in srgb, var(--lg-color-surface) 34%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.6)),
+    0 18px 44px -24px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+  overflow: hidden;
+}
+
+.lg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--lg-font-size-sm);
+  color: var(--lg-color-text);
+}
+
+.lg-table th {
+  padding: var(--lg-space-3) var(--lg-space-4);
+  background: color-mix(in srgb, var(--lg-color-surface) 46%, transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.1));
+  color: var(--lg-color-text-secondary);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lg-table td {
+  padding: var(--lg-space-3) var(--lg-space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, calc(var(--lg-edge-light) * 0.4));
+  text-align: left;
+}
+
+.lg-table tbody tr {
+  transition: background-color var(--lg-duration-fast) var(--lg-ease-standard);
+}
+.lg-table tbody tr:hover {
+  background: color-mix(in srgb, var(--lg-color-surface) 30%, transparent);
+}
+.lg-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.lg-table--striped tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--lg-color-surface) 18%, transparent);
+}
+
+.lg-table--compact th,
+.lg-table--compact td {
+  padding: var(--lg-space-2) var(--lg-space-3);
+}
+
+/* 横向滚动容器：窄屏下表格不溢出玻璃卡片 */
+.lg-table-wrap--scroll {
+  overflow-x: auto;
+}

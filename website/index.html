@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="liquid-glass-ui — iOS 风格液态玻璃动效 UI 组件库，零依赖，框架无关，支持 PC 与移动端。37 类组件在线示例与快速接入文档。" />
+  <title>liquid-glass-ui · iOS 液态玻璃 UI 组件库</title>
+  <link rel="stylesheet" href="assets/liquid-glass.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="site-wallpaper" aria-hidden="true"></div>
+
+  <!-- 导航栏：滚动加浓玻璃，窄视口收起为菜单 -->
+  <nav class="lg-navbar">
+    <a class="lg-navbar__brand" href="#top">
+      <span class="lg-navbar__logo" aria-hidden="true"></span>
+      liquid-glass-ui
+    </a>
+    <div class="lg-navbar__links">
+      <a class="lg-navbar__link" href="#start">快速接入</a>
+      <a class="lg-navbar__link" href="#components">组件总览</a>
+      <a class="lg-navbar__link" href="#tokens">设计令牌</a>
+    </div>
+    <div class="lg-navbar__actions">
+      <button type="button" class="lg-button lg-button--ghost lg-button--sm" data-lg-theme-toggle>
+        <span class="lg-button__label">切换主题</span>
+        <span class="lg-button__spinner" aria-hidden="true"></span>
+      </button>
+      <a class="lg-button lg-button--tinted lg-button--sm" href="https://github.com/fangzhouxiaohai/liquid-glass-ui" target="_blank" rel="noopener">
+        <span class="lg-button__label">GitHub</span>
+      </a>
+      <button type="button" class="lg-navbar__toggle" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <main class="site-page" id="top">
+    <!-- 英雄区 -->
+    <section class="site-hero">
+      <span class="site-hero__badge">v1.1.0 · 零依赖 · 支持 PC 与移动端</span>
+      <h1 class="site-hero__title">iOS 风格<em>液态玻璃</em><br />动效 UI 组件库</h1>
+      <p class="site-hero__sub">
+        纯 CSS + 原生 JS，框架无关。背景透色、光源跟随镜面高光、边缘折射光带、
+        弹簧过冲曲线与液态形变，深浅双主题一键切换。复制代码即可接入你的项目。
+      </p>
+      <div class="site-hero__actions">
+        <a class="lg-button lg-button--solid" href="#components">
+          <span class="lg-button__label">浏览 37 类组件</span>
+          <span class="lg-button__spinner" aria-hidden="true"></span>
+        </a>
+        <a class="lg-button lg-button--ghost" href="#start">
+          <span class="lg-button__label">快速接入</span>
+        </a>
+      </div>
+      <div class="site-hero__install lg-snippet">
+        <div class="lg-snippet__bar">
+          <span class="lg-snippet__lang">bash</span>
+          <button type="button" class="lg-snippet__copy">复制</button>
+        </div>
+        <pre class="lg-snippet__code"><code># npm 安装
+npm install liquid-glass-ui
+
+# 或直接从仓库 dist/ 取两份产物，script 标签引入
+&lt;link rel="stylesheet" href="dist/liquid-glass.css" /&gt;
+&lt;script src="dist/liquid-glass.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- 快速接入 -->
+    <section class="site-section" id="start">
+      <h2 class="site-section__title">快速接入</h2>
+      <p class="site-section__desc">三步完成接入：引入产物、书写标记、初始化行为。全部组件基于 BEM 类名与 ARIA 属性，无需框架绑定层。</p>
+      <div class="step-grid">
+        <div class="lg-card lg-glass step-card">
+          <div class="step-card__head">
+            <span class="step-card__num" aria-hidden="true">1</span>
+            <span class="step-card__name">引入样式与脚本</span>
+          </div>
+          <p class="step-card__desc">将 dist 下两份产物放入项目并引入；脚本加载后会自动初始化页面内全部组件行为。</p>
+          <div class="lg-snippet">
+            <div class="lg-snippet__bar">
+              <span class="lg-snippet__lang">html</span>
+              <button type="button" class="lg-snippet__copy">复制</button>
+            </div>
+            <pre class="lg-snippet__code"><code>&lt;link rel="stylesheet" href="liquid-glass.css" /&gt;
+&lt;script src="liquid-glass.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+        </div>
+        <div class="lg-card lg-glass step-card">
+          <div class="step-card__head">
+            <span class="step-card__num" aria-hidden="true">2</span>
+            <span class="step-card__name">书写组件标记</span>
+          </div>
+          <p class="step-card__desc">按 BEM 类名契约手写标记即可，例如按钮。每个组件的标记示例见下方组件总览的“查看代码”。</p>
+          <div class="lg-snippet">
+            <div class="lg-snippet__bar">
+              <span class="lg-snippet__lang">html</span>
+              <button type="button" class="lg-snippet__copy">复制</button>
+            </div>
+            <pre class="lg-snippet__code"><code>&lt;button type="button" class="lg-button lg-button--solid"&gt;
+  &lt;span class="lg-button__label"&gt;主要操作&lt;/span&gt;
+  &lt;span class="lg-button__spinner" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+        <div class="lg-card lg-glass step-card">
+          <div class="step-card__head">
+            <span class="step-card__num" aria-hidden="true">3</span>
+            <span class="step-card__name">初始化与手动调用</span>
+          </div>
+          <p class="step-card__desc">动态插入的 DOM 需对容器重新初始化（幂等）；常用 API 挂在 window.LG 上。</p>
+          <div class="lg-snippet">
+            <div class="lg-snippet__bar">
+              <span class="lg-snippet__lang">javascript</span>
+              <button type="button" class="lg-snippet__copy">复制</button>
+            </div>
+            <pre class="lg-snippet__code"><code>window.LiquidGlass.init(myContainer); // 局部初始化
+
+window.LG.toast.show({ title: '已保存', type: 'success' });
+window.LG.modal.open('#my-modal');
+window.LG.theme.set('dark');</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 组件总览：卡片墙由 site.js 渲染 -->
+    <section class="site-section" id="components">
+      <h2 class="site-section__title">组件总览</h2>
+      <p class="site-section__desc">37 类组件全部可直接交互。点击“查看代码”复制标记，粘贴进项目即可使用。</p>
+      <div class="wall-jump" id="wall-jump" role="navigation" aria-label="组件分组跳转"></div>
+      <div id="component-wall"></div>
+    </section>
+
+    <!-- 设计令牌 -->
+    <section class="site-section" id="tokens">
+      <h2 class="site-section__title">设计令牌</h2>
+      <p class="site-section__desc">所有可调参数均为 <code>--lg-*</code> CSS 变量，在 <code>:root</code> 或任意容器上覆盖即可全局生效。</p>
+      <div class="lg-card lg-glass" style="padding: var(--lg-space-5);">
+        <div class="lg-table-wrap">
+          <table class="lg-table">
+            <thead>
+              <tr><th>令牌</th><th>默认值</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--lg-color-accent</code></td><td>#0a84ff</td><td>强调色，联动按钮、指示器、焦点环</td></tr>
+              <tr><td><code>--lg-glass-blur</code></td><td>22px</td><td>玻璃基体背景模糊半径</td></tr>
+              <tr><td><code>--lg-radius-lg</code></td><td>22px</td><td>大圆角（卡片、弹窗），另有 xs/sm/md/full</td></tr>
+              <tr><td><code>--lg-space-1..6</code></td><td>4–32px</td><td>间距刻度</td></tr>
+              <tr><td><code>--lg-spring-base</code></td><td>cubic-bezier(0.34, 1.56, 0.64, 1)</td><td>iOS 弹簧过冲曲线</td></tr>
+              <tr><td><code>--lg-duration-base</code></td><td>0.32s</td><td>基础时长，另有 fast/slow/instant</td></tr>
+              <tr><td><code>--lg-touch-target</code></td><td>44px</td><td>移动端最小触控目标</td></tr>
+              <tr><td><code>--lg-light-x / --lg-light-y</code></td><td>脚本驱动</td><td>光源坐标，镜面高光实时跟随</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="token-tip" style="margin-top: 16px;">
+          强调色预设：<code>&lt;html data-accent="violet|teal|rose"&gt;</code>；深浅主题：<code>&lt;html data-theme="dark"&gt;</code>。
+          完整令牌清单见仓库 <code>src/css/01-tokens.css</code> 与 <code>02-themes.css</code>。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-foot">
+    <div class="site-foot__title">liquid-glass-ui</div>
+    <div class="site-foot__meta">
+      <span>作者：饮风一笑</span>
+      <span>联系：<a href="mailto:24519660@qq.com">24519660@qq.com</a></span>
+      <span><a href="https://github.com/fangzhouxiaohai/liquid-glass-ui" target="_blank" rel="noopener">GitHub 仓库</a></span>
+    </div>
+    <div class="site-foot__copy">零依赖 iOS 液态玻璃动效组件库 · MIT 风格自由使用</div>
+  </footer>
+
+  <!-- 弹窗实例：组件总览中“弹窗”预览的打开目标 -->
+  <div class="lg-modal" id="site-modal" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
+    <div class="lg-modal__backdrop"></div>
+    <div class="lg-modal__panel lg-glass lg-glass--thick">
+      <div class="lg-modal__header">
+        <h3 class="lg-modal__title" id="site-modal-title">液态玻璃弹窗</h3>
+        <button type="button" class="lg-modal__close" data-lg-modal-close aria-label="关闭">✕</button>
+      </div>
+      <div class="lg-modal__body">
+        厚玻璃材质浮层，面板以弹簧曲线凝聚入场。点击遮罩、关闭按钮或按 ESC 关闭。
+      </div>
+      <div class="lg-modal__footer">
+        <button type="button" class="lg-button lg-button--ghost" data-lg-modal-close>
+          <span class="lg-button__label">取消</span>
+        </button>
+        <button type="button" class="lg-button lg-button--solid" data-lg-modal-close data-lg-toast-demo="已确认|更改已保存">
+          <span class="lg-button__label">确认</span>
+          <span class="lg-button__spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部抽屉实例：组件总览中“底部抽屉”预览的打开目标 -->
+  <div class="lg-sheet" id="site-sheet" role="dialog" aria-modal="true" aria-labelledby="site-sheet-title">
+    <div class="lg-sheet__backdrop"></div>
+    <div class="lg-sheet__panel lg-glass lg-glass--thick">
+      <div class="lg-sheet__grabber" aria-hidden="true"></div>
+      <h3 class="lg-sheet__title" id="site-sheet-title">更多操作</h3>
+      <div class="lg-sheet__body">
+        <button type="button" class="lg-sheet__action" data-lg-sheet-close data-lg-toast-demo="已分享|链接已复制">分享到…</button>
+        <button type="button" class="lg-sheet__action" data-lg-sheet-close data-lg-toast-demo="已收藏|可在收藏夹查看">收藏</button>
+        <button type="button" class="lg-sheet__action lg-sheet__action--danger" data-lg-sheet-close>删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lg-toast-stack" aria-live="polite"></div>
+
+  <script src="assets/liquid-glass.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

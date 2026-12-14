@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>组件画廊 — liquid-glass-ui</title>
+  <link rel="stylesheet" href="../dist/liquid-glass.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div class="lg-wallpaper" aria-hidden="true"></div>
+
+  <nav class="lg-navbar">
+    <a class="lg-navbar__brand" href="pc.html">
+      <span class="lg-navbar__logo" aria-hidden="true"></span>
+      液态玻璃 UI
+    </a>
+    <div class="lg-navbar__links">
+      <a class="lg-navbar__link lg-navbar__link--active" href="#top">组件画廊</a>
+      <a class="lg-navbar__link" href="pc.html">PC 仪表盘</a>
+      <a class="lg-navbar__link" href="mobile.html">移动端</a>
+    </div>
+    <div class="lg-navbar__actions">
+      <button type="button" class="lg-button lg-button--ghost lg-button--sm" data-lg-theme-toggle>
+        <span class="lg-button__label">切换主题</span>
+        <span class="lg-button__spinner" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="lg-navbar__toggle" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <main class="demo-page" id="top">
+    <header class="demo-hero">
+      <h1 class="demo-hero__title">组件画廊</h1>
+      <p class="demo-hero__sub">
+        liquid-glass-ui 全部 37 类组件的静态与交互状态一览。零依赖纯 CSS + JS，
+        所有材质、动效、主题均由 --lg-* 设计令牌驱动。
+      </p>
+      <div class="demo-row">
+        <button type="button" class="lg-button lg-button--ghost lg-button--sm" data-lg-reduced-toggle>
+          <span class="lg-button__label">切换减动效</span>
+        </button>
+        <span class="demo-note">强调色：</span>
+        <button type="button" class="lg-button lg-button--sm lg-button--ghost" data-lg-accent="">默认蓝</button>
+        <button type="button" class="lg-button lg-button--sm lg-button--ghost" data-lg-accent="violet">紫罗兰</button>
+        <button type="button" class="lg-button lg-button--sm lg-button--ghost" data-lg-accent="teal">青碧</button>
+        <button type="button" class="lg-button lg-button--sm lg-button--ghost" data-lg-accent="rose">玫瑰</button>
+      </div>
+    </header>
+
+    <!-- ===== 按钮 ===== -->
+    <section class="demo-section" id="sec-button">
+      <h2 class="demo-section__title">按钮 Button</h2>
+      <p class="demo-section__desc">四种变体、三种尺寸；悬停扫光、按压弹簧压缩、加载旋转环、禁用置灰。</p>
+      <div class="lg-card lg-glass demo-card">
+        <div class="demo-row">
+          <button type="button" class="lg-button lg-button--solid" data-lg-hover-demo>
+            <span class="lg-button__label">主要操作</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--tinted">
+            <span class="lg-button__label">染色玻璃</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--ghost">
+            <span class="lg-button__label">纯玻璃</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--danger">
+            <span class="lg-button__label">危险操作</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="demo-row">
+          <button type="button" class="lg-button lg-button--solid lg-button--sm">
+            <span class="lg-button__label">小号</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--solid">
+            <span class="lg-button__label">中号（默认）</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--solid lg-button--lg">
+            <span class="lg-button__label">大号</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--solid" disabled>
+            <span class="lg-button__label">禁用态</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--tinted" data-lg-loading-demo>
+            <span class="lg-button__label">点击进入加载态</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 卡片 ===== -->
+    <section class="demo-section" id="sec-card">
+      <h2 class="demo-section__title">卡片 Card</h2>
+      <p class="demo-section__desc">标准玻璃卡片与交互卡片（悬停上浮、光斑增强、光源跟随）。</p>
+      <div class="demo-grid">
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">标准玻璃卡片</h3>
+          <p class="lg-card__subtitle">三层材质：模糊基体 + 镜面高光 + 边缘折射</p>
+          <p class="lg-card__body">backdrop-filter 让背景色彩渗入玻璃表面，径向高光随光源坐标移动。</p>
+        </div>
+        <div class="lg-card lg-glass lg-glass--interactive demo-card" data-lg-light data-lg-press>
+          <h3 class="lg-card__title">交互玻璃卡片</h3>
+          <p class="lg-card__subtitle">悬停上浮 2px，光斑增强</p>
+          <p class="lg-card__body">移动指针到此卡片上方，观察高光跟随与按压缩放。</p>
+        </div>
+        <div class="lg-card lg-glass lg-glass--tinted demo-card">
+          <h3 class="lg-card__title">强调色玻璃卡片</h3>
+          <p class="lg-card__subtitle">主题色染色半透明</p>
+          <p class="lg-card__body">color-mix 混合强调色与透明，用于选中态与主操作区域。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 标签页与分段控制 ===== -->
+    <section class="demo-section" id="sec-tabs">
+      <h2 class="demo-section__title">标签页 Tabs / 分段控制 Segmented</h2>
+      <p class="demo-section__desc">玻璃指示器以 FLIP 弹簧滑动；支持左右方向键切换。</p>
+      <div class="lg-card lg-glass demo-card">
+        <div class="lg-tabs">
+          <div class="lg-tabs__list" role="tablist" aria-label="示例标签页">
+            <button type="button" class="lg-tabs__item lg-tabs__item--active" role="tab" aria-selected="true" aria-controls="tab-panel-a" id="tab-a" tabindex="0">概览</button>
+            <button type="button" class="lg-tabs__item" role="tab" aria-selected="false" aria-controls="tab-panel-b" id="tab-b" tabindex="-1">数据</button>
+            <button type="button" class="lg-tabs__item" role="tab" aria-selected="false" aria-controls="tab-panel-c" id="tab-c" tabindex="-1">日志</button>
+            <span class="lg-tabs__indicator" aria-hidden="true"></span>
+          </div>
+          <div class="lg-tabs__panel lg-glass lg-glass--thin" id="tab-panel-a" role="tabpanel" aria-labelledby="tab-a">
+            概览面板：液态玻璃标签页内容区。指示器为独立玻璃滑块，随激活项弹簧滑动。
+          </div>
+          <div class="lg-tabs__panel lg-glass lg-glass--thin" id="tab-panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+            数据面板：第二项内容。点击或按方向键切换观察指示器动画。
+          </div>
+          <div class="lg-tabs__panel lg-glass lg-glass--thin" id="tab-panel-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+            日志面板：第三项内容。
+          </div>
+        </div>
+      </div>
+      <div class="lg-card lg-glass demo-card">
+        <div class="lg-segmented" role="group" aria-label="视图切换">
+          <button type="button" class="lg-segmented__option lg-segmented__option--active" aria-pressed="true" data-value="day">日</button>
+          <button type="button" class="lg-segmented__option" aria-pressed="false" data-value="week">周</button>
+          <button type="button" class="lg-segmented__option" aria-pressed="false" data-value="month">月</button>
+          <button type="button" class="lg-segmented__option" aria-pressed="false" data-value="year">年</button>
+          <span class="lg-segmented__indicator" aria-hidden="true"></span>
+        </div>
+        <p class="demo-note" style="margin-top: 12px;">分段控制：iOS Segmented Control 风格，玻璃块弹簧滑动。</p>
+      </div>
+    </section>
+
+    <!-- ===== 输入框 ===== -->
+    <section class="demo-section" id="sec-input">
+      <h2 class="demo-section__title">输入框 Input</h2>
+      <p class="demo-section__desc">玻璃凹槽输入框：聚焦时强调色边框与柔光光环。</p>
+      <div class="lg-card lg-glass demo-card">
+        <div class="demo-form" style="padding: 0; max-width: 420px;">
+          <div class="lg-input-group">
+            <label class="lg-input-group__label" for="demo-input-1">账户名称</label>
+            <input class="lg-input" id="demo-input-1" type="text" placeholder="请输入账户名称" />
+            <span class="lg-input-group__hint">支持中英文与数字</span>
+          </div>
+          <div class="lg-input-group">
+            <label class="lg-input-group__label" for="demo-input-2">搜索</label>
+            <input class="lg-input" id="demo-input-2" type="search" placeholder="搜索组件、文档…" />
+          </div>
+          <div class="lg-input-group">
+            <label class="lg-input-group__label" for="demo-input-3">错误示例</label>
+            <input class="lg-input lg-input--error" id="demo-input-3" type="text" value="格式不正确" />
+            <span class="lg-input-group__hint">红色边框与提示文字表示校验失败</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 开关与滑块 ===== -->
+    <section class="demo-section" id="sec-controls">
+      <h2 class="demo-section__title">开关 Switch / 滑块 Slider</h2>
+      <p class="demo-section__desc">iOS 开关液面拨块弹簧滑动；滑块液轨填充与数值实时同步。</p>
+      <div class="demo-grid">
+        <div class="lg-card lg-glass demo-card">
+          <div class="lg-setting-row">
+            <div>
+              <div class="lg-setting-row__label">推送通知</div>
+              <div class="lg-setting-row__desc">接收系统级通知</div>
+            </div>
+            <button type="button" class="lg-switch" role="switch" aria-checked="true" aria-label="推送通知">
+              <span class="lg-switch__track" aria-hidden="true"></span>
+              <span class="lg-switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="lg-setting-row">
+            <div>
+              <div class="lg-setting-row__label">自动同步</div>
+              <div class="lg-setting-row__desc">Wi-Fi 下自动备份</div>
+            </div>
+            <button type="button" class="lg-switch" role="switch" aria-checked="false" aria-label="自动同步">
+              <span class="lg-switch__track" aria-hidden="true"></span>
+              <span class="lg-switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <div class="lg-slider">
+            <div class="lg-slider__head">
+              <span class="lg-slider__label">屏幕亮度</span>
+              <span class="lg-slider__value">62%</span>
+            </div>
+            <div class="lg-slider__track">
+              <input class="lg-slider__input" type="range" min="0" max="100" step="1" value="62" data-unit="%" aria-label="屏幕亮度" />
+              <span class="lg-slider__rail" aria-hidden="true"></span>
+              <span class="lg-slider__fill" aria-hidden="true"></span>
+              <span class="lg-slider__thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="lg-slider" style="margin-top: 20px;">
+            <div class="lg-slider__head">
+              <span class="lg-slider__label">音量</span>
+              <span class="lg-slider__value">35</span>
+            </div>
+            <div class="lg-slider__track">
+              <input class="lg-slider__input" type="range" min="0" max="100" step="1" value="35" aria-label="音量" />
+              <span class="lg-slider__rail" aria-hidden="true"></span>
+              <span class="lg-slider__fill" aria-hidden="true"></span>
+              <span class="lg-slider__thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 徽章、进度条、加载器 ===== -->
+    <section class="demo-section" id="sec-feedback">
+      <h2 class="demo-section__title">徽章 Badge / 进度条 Progress / 加载器 Spinner</h2>
+      <p class="demo-section__desc">状态徽章含在线呼吸脉冲；进度条带微光流动；加载器为液态玻璃旋转环。</p>
+      <div class="demo-grid">
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">徽章</h3>
+          <div class="demo-row" style="margin-top: 12px;">
+            <span class="lg-badge lg-badge--count">12</span>
+            <span class="lg-badge lg-badge--success">运行中</span>
+            <span class="lg-badge lg-badge--warning">待审核</span>
+            <span class="lg-badge lg-badge--danger">已停止</span>
+            <span class="lg-badge lg-glass lg-glass--thin">玻璃标签</span>
+            <span class="lg-badge lg-badge--dot lg-badge--pulse" title="在线" aria-label="在线"></span>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">进度条</h3>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 16px;">
+            <div class="lg-progress">
+              <div class="lg-progress__head"><span>下载中</span><span>68%</span></div>
+              <div class="lg-progress__track"><div class="lg-progress__fill" style="width: 68%;"></div></div>
+            </div>
+            <div class="lg-progress lg-progress--success">
+              <div class="lg-progress__head"><span>已完成</span><span>100%</span></div>
+              <div class="lg-progress__track"><div class="lg-progress__fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="lg-progress lg-progress--indeterminate">
+              <div class="lg-progress__head"><span>不确定进度</span><span></span></div>
+              <div class="lg-progress__track"><div class="lg-progress__fill"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">加载器</h3>
+          <div class="demo-row" style="margin-top: 12px;">
+            <span class="lg-spinner" role="status" aria-label="加载中"></span>
+            <span class="lg-spinner lg-spinner--sm" role="status" aria-label="加载中"></span>
+            <span class="lg-spinner lg-spinner--lg" role="status" aria-label="加载中"></span>
+            <span class="lg-spinner lg-spinner--glass" role="status" aria-label="加载中"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 浮层：弹窗、抽屉、通知 ===== -->
+    <section class="demo-section" id="sec-overlay">
+      <h2 class="demo-section__title">浮层 Overlay：弹窗 / 底部抽屉 / 通知</h2>
+      <p class="demo-section__desc">厚玻璃浮层、弹簧入场；Toast 自动堆叠与退场。</p>
+      <div class="lg-card lg-glass demo-card">
+        <div class="demo-row">
+          <button type="button" class="lg-button lg-button--solid" data-lg-modal-open="#gallery-modal">
+            <span class="lg-button__label">打开弹窗</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--tinted" data-lg-sheet-open="#gallery-sheet">
+            <span class="lg-button__label">打开底部抽屉</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--ghost" data-lg-toast-demo="操作成功|数据已同步至所有设备">
+            <span class="lg-button__label">成功通知</span>
+          </button>
+          <button type="button" class="lg-button lg-button--ghost" data-lg-toast-demo="网络异常|请检查连接后重试" data-lg-toast-type="error">
+            <span class="lg-button__label">错误通知</span>
+          </button>
+          <button type="button" class="lg-button lg-button--ghost" data-lg-toast-demo="存储空间不足|剩余 1.2 GB" data-lg-toast-type="warning">
+            <span class="lg-button__label">警告通知</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 选择控件：复选框、单选、评分、标签 ===== -->
+    <section class="demo-section" id="sec-selection">
+      <h2 class="demo-section__title">选择控件 Selection：复选框 / 单选 / 评分 / 标签</h2>
+      <p class="demo-section__desc">原生控件保留键盘与读屏能力，玻璃视觉层独立绘制；评分支持悬停预览。</p>
+      <div class="demo-grid">
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">复选框</h3>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+            <label class="lg-checkbox">
+              <input type="checkbox" class="lg-checkbox__input" checked>
+              <span class="lg-checkbox__box"></span>
+              <span class="lg-checkbox__label">自动同步到云端</span>
+            </label>
+            <label class="lg-checkbox">
+              <input type="checkbox" class="lg-checkbox__input">
+              <span class="lg-checkbox__box"></span>
+              <span class="lg-checkbox__label">接收更新通知</span>
+            </label>
+            <label class="lg-checkbox">
+              <input type="checkbox" class="lg-checkbox__input" disabled>
+              <span class="lg-checkbox__box"></span>
+              <span class="lg-checkbox__label">不可用项</span>
+            </label>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">单选</h3>
+          <div class="lg-radio-group" style="margin-top: 12px;">
+            <label class="lg-radio">
+              <input type="radio" name="demo-radio" class="lg-radio__input" checked>
+              <span class="lg-radio__dot"></span>
+              <span class="lg-radio__label">按月订阅</span>
+            </label>
+            <label class="lg-radio">
+              <input type="radio" name="demo-radio" class="lg-radio__input">
+              <span class="lg-radio__dot"></span>
+              <span class="lg-radio__label">按年订阅（省 20%）</span>
+            </label>
+            <label class="lg-radio">
+              <input type="radio" name="demo-radio" class="lg-radio__input" disabled>
+              <span class="lg-radio__dot"></span>
+              <span class="lg-radio__label">终身（暂售）</span>
+            </label>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">评分</h3>
+          <div class="demo-row" style="margin-top: 12px;">
+            <div class="lg-rating" data-lg-rating="4" role="group" aria-label="评分">
+              <button type="button" class="lg-rating__star" aria-label="1 星">★</button>
+              <button type="button" class="lg-rating__star" aria-label="2 星">★</button>
+              <button type="button" class="lg-rating__star" aria-label="3 星">★</button>
+              <button type="button" class="lg-rating__star" aria-label="4 星">★</button>
+              <button type="button" class="lg-rating__star" aria-label="5 星">★</button>
+            </div>
+          </div>
+          <div style="margin-top: 16px;">
+            <h3 class="lg-card__title">标签</h3>
+            <div class="demo-row" style="margin-top: 12px;">
+              <span class="lg-chip"><span class="lg-chip__dot"></span>设计系统</span>
+              <span class="lg-chip lg-chip--accent">玻璃材质</span>
+              <span class="lg-chip lg-chip--solid">已发布</span>
+              <span class="lg-chip">可移除标签<button type="button" class="lg-chip__close" aria-label="移除">✕</button></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 披露控件：折叠面板、下拉菜单、提示气泡 ===== -->
+    <section class="demo-section" id="sec-disclosure">
+      <h2 class="demo-section__title">披露控件 Disclosure：折叠面板 / 下拉菜单 / 提示气泡</h2>
+      <p class="demo-section__desc">折叠以 grid 行高过渡展开任意高度内容；下拉与气泡均为厚玻璃悬浮层。</p>
+      <div class="demo-grid">
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">折叠面板（手风琴）</h3>
+          <div class="lg-accordion" data-lg-accordion="single" style="margin-top: 12px;">
+            <div class="lg-accordion__item" data-open="true">
+              <button type="button" class="lg-accordion__header" aria-expanded="true">
+                什么是液态玻璃？
+                <span class="lg-accordion__chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="lg-accordion__panel">
+                <div class="lg-accordion__body">
+                  以 backdrop-filter 模糊提纯背景色，叠加镜面高光与边缘折射光带，
+                  模拟 iOS 材质的透光与厚度感。
+                </div>
+              </div>
+            </div>
+            <div class="lg-accordion__item" data-open="false">
+              <button type="button" class="lg-accordion__header" aria-expanded="false">
+                支持哪些平台？
+                <span class="lg-accordion__chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="lg-accordion__panel">
+                <div class="lg-accordion__body">
+                  PC 与移动端双形态：指针设备启用光源跟随与悬停态，触控设备启用 44px 触达与抽屉手势。
+                </div>
+              </div>
+            </div>
+            <div class="lg-accordion__item" data-open="false">
+              <button type="button" class="lg-accordion__header" aria-expanded="false">
+                如何接入？
+                <span class="lg-accordion__chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="lg-accordion__panel">
+                <div class="lg-accordion__body">
+                  引入 dist 下两份产物即可，零依赖、零构建链；亦可按模块单独引用源码。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">下拉菜单</h3>
+          <div class="demo-row" style="margin-top: 12px;">
+            <div class="lg-dropdown">
+              <button type="button" class="lg-dropdown__trigger" aria-expanded="false">
+                更多操作
+                <span class="lg-dropdown__caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="lg-dropdown__menu">
+                <button type="button" class="lg-dropdown__item">复制副本</button>
+                <button type="button" class="lg-dropdown__item">导出为…</button>
+                <button type="button" class="lg-dropdown__item">重命名</button>
+                <div class="lg-dropdown__sep"></div>
+                <button type="button" class="lg-dropdown__item lg-dropdown__item--danger">删除</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 24px;">
+            <h3 class="lg-card__title">提示气泡</h3>
+            <div class="demo-row" style="margin-top: 12px;">
+              <span class="lg-tooltip" data-lg-tooltip="复制链接到剪贴板">
+                <button type="button" class="lg-button lg-button--tinted">
+                  <span class="lg-button__label">悬停或聚焦看提示</span>
+                </button>
+              </span>
+              <span class="lg-tooltip lg-tooltip--bottom" data-lg-tooltip="向下弹出的变体">
+                <button type="button" class="lg-button lg-button--ghost">
+                  <span class="lg-button__label">下方气泡</span>
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 增强表单：文本域、自动补全、验证码、步进器、代码片段 ===== -->
+    <section class="demo-section" id="sec-forms2">
+      <h2 class="demo-section__title">增强表单 Forms：文本域 / 自动补全 / 验证码 / 步进器 / 代码片段</h2>
+      <p class="demo-section__desc">验证码自动跳格与粘贴分发；步进器支持长按连发；代码片段一键复制。</p>
+      <div class="demo-grid">
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">多行文本域</h3>
+          <div style="margin-top: 12px;">
+            <textarea class="lg-textarea" maxlength="200" placeholder="备注内容，最多 200 字…"></textarea>
+            <span class="lg-textarea-counter">0 / 200</span>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">自动补全</h3>
+          <div class="lg-autocomplete" data-lg-options='["北京","上海","广州","深圳","杭州","成都","武汉"]' style="margin-top: 12px;">
+            <input type="text" class="lg-input lg-autocomplete__input" placeholder="输入城市名筛选…" aria-label="城市">
+            <div class="lg-autocomplete__menu"></div>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">验证码输入</h3>
+          <div class="lg-otp" style="margin-top: 12px;">
+            <input type="text" class="lg-otp__cell" placeholder="" aria-label="第 1 位">
+            <input type="text" class="lg-otp__cell" placeholder="" aria-label="第 2 位">
+            <input type="text" class="lg-otp__cell" placeholder="" aria-label="第 3 位">
+            <input type="text" class="lg-otp__cell" placeholder="" aria-label="第 4 位">
+          </div>
+          <div style="margin-top: 20px;">
+            <h3 class="lg-card__title">数字步进器</h3>
+            <div class="lg-number-input" style="margin-top: 12px;">
+              <button type="button" class="lg-number-input__step" data-lg-step="dec" aria-label="减少">−</button>
+              <input type="number" class="lg-number-input__value" value="5" min="0" max="20" step="1" aria-label="数量">
+              <button type="button" class="lg-number-input__step" data-lg-step="inc" aria-label="增加">＋</button>
+            </div>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">代码片段</h3>
+          <div class="lg-snippet" style="margin-top: 12px;">
+            <div class="lg-snippet__bar">
+              <span class="lg-snippet__lang">bash</span>
+              <button type="button" class="lg-snippet__copy">复制</button>
+            </div>
+            <pre class="lg-snippet__code"><code>npm install liquid-glass-ui
+# 或 CDN 引入 dist 产物</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 数据展示：表格、分页、面包屑、列表 ===== -->
+    <section class="demo-section" id="sec-data2">
+      <h2 class="demo-section__title">数据展示 Data：表格 / 分页 / 面包屑 / 列表</h2>
+      <p class="demo-section__desc">玻璃容器承载表格与列表；分页与面包屑提供导航语义。</p>
+      <div class="lg-card lg-glass demo-card">
+        <nav class="lg-breadcrumbs" aria-label="面包屑">
+          <a class="lg-breadcrumbs__item" href="#sec-data2">首页</a>
+          <span class="lg-breadcrumbs__sep" aria-hidden="true">/</span>
+          <a class="lg-breadcrumbs__item" href="#sec-data2">组件库</a>
+          <span class="lg-breadcrumbs__sep" aria-hidden="true">/</span>
+          <span class="lg-breadcrumbs__item" aria-current="page">数据展示</span>
+        </nav>
+        <div class="lg-table-wrap lg-table-wrap--scroll" style="margin-top: 16px;">
+          <table class="lg-table lg-table--striped">
+            <thead>
+              <tr><th>项目</th><th>负责人</th><th>状态</th><th>更新时间</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>液态玻璃材质 v2</td><td>林</td><td>进行中</td><td>2026-12-12</td></tr>
+              <tr><td>移动端抽屉手势</td><td>陈</td><td>待评审</td><td>2026-12-11</td></tr>
+              <tr><td>减动效降级通道</td><td>周</td><td>已发布</td><td>2026-12-09</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo-row" style="margin-top: 16px;">
+          <nav class="lg-pagination" aria-label="分页">
+            <button type="button" class="lg-pagination__page" data-lg-page="prev" aria-label="上一页">‹</button>
+            <button type="button" class="lg-pagination__page" data-lg-page="1" aria-current="page">1</button>
+            <button type="button" class="lg-pagination__page" data-lg-page="2">2</button>
+            <button type="button" class="lg-pagination__page" data-lg-page="3">3</button>
+            <span class="lg-pagination__ellipsis" aria-hidden="true">…</span>
+            <button type="button" class="lg-pagination__page" data-lg-page="12">12</button>
+            <button type="button" class="lg-pagination__page" data-lg-page="next" aria-label="下一页">›</button>
+          </nav>
+        </div>
+        <div class="lg-list" style="margin-top: 16px;">
+          <div class="lg-list__section">最近使用</div>
+          <button type="button" class="lg-list__item lg-list__item--clickable">
+            <span class="lg-list__icon" aria-hidden="true">◷</span>
+            <span class="lg-list__text">设计规范 2026 年版.pdf</span>
+            <span class="lg-list__meta">2.4 MB</span>
+            <span class="lg-list__chevron" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="lg-list__item lg-list__item--clickable">
+            <span class="lg-list__icon" aria-hidden="true">◷</span>
+            <span class="lg-list__text">玻璃材质采样图.zip</span>
+            <span class="lg-list__meta">18.6 MB</span>
+            <span class="lg-list__chevron" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="lg-list__item lg-list__item--clickable lg-list__item--danger">
+            <span class="lg-list__icon" aria-hidden="true">✕</span>
+            <span class="lg-list__text">清理临时缓存</span>
+            <span class="lg-list__meta">1.1 GB</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 杂项：头像、按键、分割线、骨架屏、空状态、警告条、轮播 ===== -->
+    <section class="demo-section" id="sec-misc">
+      <h2 class="demo-section__title">杂项 Misc：头像 / 按键 / 分割线 / 骨架屏 / 空状态 / 警告条 / 轮播</h2>
+      <p class="demo-section__desc">骨架屏以滑动高光暗示加载；警告条语义色仅作用于图标与描边；轮播支持拖拽与圆点。</p>
+      <div class="demo-grid">
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">头像</h3>
+          <div class="demo-row" style="margin-top: 12px; align-items: center;">
+            <span class="lg-avatar">林</span>
+            <span class="lg-avatar lg-avatar--sm lg-avatar--online">陈</span>
+            <span class="lg-avatar lg-avatar--xl lg-avatar--busy">周</span>
+            <span class="lg-avatar-group">
+              <span class="lg-avatar lg-avatar--sm">A</span>
+              <span class="lg-avatar lg-avatar--sm">B</span>
+              <span class="lg-avatar lg-avatar--sm">C</span>
+            </span>
+          </div>
+          <div style="margin-top: 20px;">
+            <h3 class="lg-card__title">按键提示</h3>
+            <div class="demo-row" style="margin-top: 12px;">
+              <span><kbd class="lg-kbd">Ctrl</kbd><kbd class="lg-kbd">K</kbd> 打开搜索</span>
+              <span><kbd class="lg-kbd lg-kbd--ghost">Esc</kbd> 关闭</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">分割线</h3>
+          <div class="lg-divider" style="margin-top: 12px;">或</div>
+          <div class="lg-divider lg-divider--dashed"></div>
+          <h3 class="lg-card__title" style="margin-top: 16px;">骨架屏</h3>
+          <div class="demo-row" style="margin-top: 12px; align-items: flex-start;">
+            <span class="lg-skeleton lg-skeleton--circle" style="width: 44px;"></span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+              <span class="lg-skeleton lg-skeleton--text" style="width: 82%;"></span>
+              <span class="lg-skeleton lg-skeleton--text" style="width: 64%;"></span>
+            </div>
+          </div>
+          <span class="lg-skeleton lg-skeleton--thumb" style="margin-top: 12px; width: 100%;"></span>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">警告条</h3>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+            <div class="lg-alert lg-alert--info">
+              <span class="lg-alert__icon" aria-hidden="true">i</span>
+              <div class="lg-alert__body">
+                <div class="lg-alert__title">新版本可用</div>
+                <div class="lg-alert__desc">v1.1.0 新增 23 类组件。</div>
+              </div>
+              <button type="button" class="lg-alert__close" aria-label="关闭">✕</button>
+            </div>
+            <div class="lg-alert lg-alert--success">
+              <span class="lg-alert__icon" aria-hidden="true">✓</span>
+              <div class="lg-alert__body">
+                <div class="lg-alert__title">部署完成</div>
+                <div class="lg-alert__desc">全部服务健康检查通过。</div>
+              </div>
+            </div>
+            <div class="lg-alert lg-alert--warning">
+              <span class="lg-alert__icon" aria-hidden="true">!</span>
+              <div class="lg-alert__body">
+                <div class="lg-alert__title">存储空间不足</div>
+                <div class="lg-alert__desc">剩余 1.2 GB，建议清理。</div>
+              </div>
+              <button type="button" class="lg-alert__close" aria-label="关闭">✕</button>
+            </div>
+            <div class="lg-alert lg-alert--danger">
+              <span class="lg-alert__icon" aria-hidden="true">✕</span>
+              <div class="lg-alert__body">
+                <div class="lg-alert__title">同步失败</div>
+                <div class="lg-alert__desc">连接超时，请重试。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card">
+          <h3 class="lg-card__title">空状态</h3>
+          <div class="lg-empty" style="margin-top: 12px;">
+            <span class="lg-empty__icon" aria-hidden="true">◎</span>
+            <div class="lg-empty__title">暂无结果</div>
+            <div class="lg-empty__desc">调整筛选条件或关键词后再试。</div>
+            <button type="button" class="lg-button lg-button--tinted">
+              <span class="lg-button__label">清除筛选</span>
+            </button>
+          </div>
+        </div>
+        <div class="lg-card lg-glass demo-card" style="grid-column: 1 / -1;">
+          <h3 class="lg-card__title">轮播</h3>
+          <div class="lg-carousel" style="margin-top: 12px;">
+            <div class="lg-carousel__track">
+              <div class="lg-carousel__slide">第 1 张 · 玻璃材质总览</div>
+              <div class="lg-carousel__slide">第 2 张 · 移动端形态</div>
+              <div class="lg-carousel__slide">第 3 张 · 深色主题</div>
+              <div class="lg-carousel__slide">第 4 张 · 减动效模式</div>
+            </div>
+            <button type="button" class="lg-carousel__nav lg-carousel__nav--prev" aria-label="上一张">‹</button>
+            <button type="button" class="lg-carousel__nav lg-carousel__nav--next" aria-label="下一张">›</button>
+            <div class="lg-carousel__dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="demo-foot">liquid-glass-ui v1.1.0 — 零依赖 iOS 液态玻璃动效组件库</footer>
+  </main>
+
+  <!-- 画廊弹窗 -->
+  <div class="lg-modal" id="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
+    <div class="lg-modal__backdrop"></div>
+    <div class="lg-modal__panel lg-glass lg-glass--thick">
+      <div class="lg-modal__header">
+        <h3 class="lg-modal__title" id="gallery-modal-title">液态玻璃弹窗</h3>
+        <button type="button" class="lg-modal__close" data-lg-modal-close aria-label="关闭">✕</button>
+      </div>
+      <div class="lg-modal__body">
+        厚玻璃材质（44px 模糊）浮层，面板以弹簧曲线凝聚入场。点击遮罩、关闭按钮或按 ESC 关闭。
+      </div>
+      <div class="lg-modal__footer">
+        <button type="button" class="lg-button lg-button--ghost" data-lg-modal-close>
+          <span class="lg-button__label">取消</span>
+        </button>
+        <button type="button" class="lg-button lg-button--solid" data-lg-modal-close data-lg-toast-demo="已确认|更改已保存">
+          <span class="lg-button__label">确认</span>
+          <span class="lg-button__spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 画廊底部抽屉 -->
+  <div class="lg-sheet" id="gallery-sheet" role="dialog" aria-modal="true" aria-labelledby="gallery-sheet-title">
+    <div class="lg-sheet__backdrop"></div>
+    <div class="lg-sheet__panel lg-glass lg-glass--thick">
+      <div class="lg-sheet__grabber" aria-hidden="true"></div>
+      <h3 class="lg-sheet__title" id="gallery-sheet-title">更多操作</h3>
+      <div class="lg-sheet__body">
+        <button type="button" class="lg-sheet__action" data-lg-sheet-close data-lg-toast-demo="已分享|链接已复制">分享到…</button>
+        <button type="button" class="lg-sheet__action" data-lg-sheet-close data-lg-toast-demo="已收藏|可在收藏夹查看">收藏</button>
+        <button type="button" class="lg-sheet__action lg-sheet__action--danger" data-lg-sheet-close>删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lg-toast-stack" aria-live="polite"></div>
+
+  <script src="../dist/liquid-glass.js"></script>
+</body>
+</html>

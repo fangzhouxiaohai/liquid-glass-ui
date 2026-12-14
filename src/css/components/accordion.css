@@ -1,0 +1,78 @@
+/**
+ * 折叠面板组件
+ * 结构：.lg-accordion > .lg-accordion__item > __header + __panel > __body
+ * 折叠用 grid-template-rows 0fr→1fr 过渡实现内容自适应高度；
+ * item 的 data-open="true" 控制展开态，由 accordion.js 驱动并维护 aria-expanded。
+ */
+
+.lg-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-2);
+}
+
+.lg-accordion__item {
+  border-radius: var(--lg-radius-sm);
+  background: color-mix(in srgb, var(--lg-color-surface) 34%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  overflow: hidden;
+  transition:
+    background-color var(--lg-duration-base) var(--lg-ease-standard),
+    border-color var(--lg-duration-base) var(--lg-ease-standard);
+}
+
+.lg-accordion__item[data-open="true"] {
+  background: color-mix(in srgb, var(--lg-color-surface) 52%, transparent);
+  border-color: color-mix(in srgb, var(--lg-color-accent) 32%, transparent);
+  box-shadow: 0 10px 28px -16px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+}
+
+.lg-accordion__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lg-space-3);
+  width: 100%;
+  padding: var(--lg-space-3) var(--lg-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--lg-color-text);
+  font: inherit;
+  font-size: var(--lg-font-size-md);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lg-accordion__chevron {
+  flex: none;
+  font-size: var(--lg-font-size-sm);
+  color: var(--lg-color-text-secondary);
+  transition: transform var(--lg-duration-base) var(--lg-spring-base);
+}
+.lg-accordion__item[data-open="true"] .lg-accordion__chevron {
+  transform: rotate(180deg);
+  color: var(--lg-color-accent);
+}
+
+.lg-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--lg-duration-base) var(--lg-ease-out);
+}
+.lg-accordion__item[data-open="true"] .lg-accordion__panel {
+  grid-template-rows: 1fr;
+}
+.lg-accordion__panel > .lg-accordion__body {
+  overflow: hidden;
+}
+
+.lg-accordion__body {
+  padding: 0 var(--lg-space-4) var(--lg-space-4);
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-sm);
+  line-height: 1.6;
+}

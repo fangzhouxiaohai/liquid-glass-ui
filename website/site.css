@@ -1,0 +1,348 @@
+/**
+ * liquid-glass-ui 官网布局样式（不属于库本体，仅官网使用）
+ * 依赖 liquid-glass.css 的 --lg-* 设计令牌，全部颜色与尺寸走令牌。
+ */
+
+/* ===== 页面背景：柔和光斑壁纸，深浅主题各自着色 ===== */
+.site-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(52% 44% at 18% 12%, color-mix(in srgb, var(--lg-color-accent) 16%, transparent), transparent 70%),
+    radial-gradient(46% 40% at 84% 22%, color-mix(in srgb, #7c5cff 12%, transparent), transparent 72%),
+    radial-gradient(60% 52% at 50% 108%, color-mix(in srgb, var(--lg-color-accent) 10%, transparent), transparent 74%),
+    var(--lg-color-bg);
+  transition: background 0.4s ease;
+}
+
+/* ===== 页面容器 ===== */
+.site-page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--lg-space-6) var(--lg-space-5) 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+/* ===== 英雄区 ===== */
+.site-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lg-space-4);
+  padding-top: var(--lg-space-5);
+}
+
+.site-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--lg-radius-full);
+  font-size: var(--lg-font-size-xs);
+  font-weight: 600;
+  color: var(--lg-color-accent);
+  background: color-mix(in srgb, var(--lg-color-surface) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lg-color-accent) 28%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-hero__title {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  color: var(--lg-color-text);
+}
+
+.site-hero__title em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--lg-color-accent), #7c5cff 55%, var(--lg-color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.site-hero__sub {
+  font-size: var(--lg-font-size-md);
+  line-height: 1.7;
+  color: var(--lg-color-text-secondary);
+  max-width: 620px;
+}
+
+.site-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lg-space-3);
+}
+
+.site-hero__install {
+  width: min(640px, 100%);
+  margin-top: var(--lg-space-2);
+}
+
+/* ===== 通用分区 ===== */
+.site-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  scroll-margin-top: 96px;
+}
+
+.site-section__title {
+  font-size: var(--lg-font-size-xl);
+  font-weight: 700;
+  color: var(--lg-color-text);
+}
+
+.site-section__desc {
+  font-size: var(--lg-font-size-sm);
+  color: var(--lg-color-text-secondary);
+  margin-top: -6px;
+  max-width: 640px;
+}
+
+/* ===== 快速接入：三步骤 ===== */
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--lg-space-4);
+}
+
+.step-card {
+  padding: var(--lg-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-3);
+}
+
+.step-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--lg-radius-full);
+  font-size: var(--lg-font-size-sm);
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--lg-color-accent), #7c5cff);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--lg-color-accent) 38%, transparent);
+  flex: none;
+}
+
+.step-card__name {
+  font-size: var(--lg-font-size-md);
+  font-weight: 700;
+  color: var(--lg-color-text);
+}
+
+.step-card__desc {
+  font-size: var(--lg-font-size-xs);
+  color: var(--lg-color-text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== 组件总览：跳转分组 ===== */
+.wall-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wall-jump__chip {
+  padding: 8px 16px;
+  border-radius: var(--lg-radius-full);
+  border: 1px solid var(--lg-edge-light, color-mix(in srgb, var(--lg-color-text) 12%, transparent));
+  background: color-mix(in srgb, var(--lg-color-surface) 46%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: var(--lg-font-size-sm);
+  color: var(--lg-color-text);
+  cursor: pointer;
+  transition: transform 0.2s var(--lg-spring-base), border-color 0.2s ease;
+}
+
+.wall-jump__chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--lg-color-accent) 45%, transparent);
+}
+
+/* ===== 组件总览：分组与卡片墙 ===== */
+#component-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.wall-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  scroll-margin-top: 96px;
+}
+
+.wall-group__title {
+  font-size: var(--lg-font-size-lg);
+  font-weight: 700;
+  color: var(--lg-color-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wall-group__count {
+  font-size: var(--lg-font-size-xs);
+  font-weight: 600;
+  color: var(--lg-color-accent);
+  padding: 2px 10px;
+  border-radius: var(--lg-radius-full);
+  background: color-mix(in srgb, var(--lg-color-accent) 12%, transparent);
+}
+
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--lg-space-4);
+}
+
+.wall-card {
+  padding: var(--lg-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-3);
+}
+
+.wall-card__name {
+  font-size: var(--lg-font-size-md);
+  font-weight: 700;
+  color: var(--lg-color-text);
+}
+
+.wall-card__desc {
+  font-size: var(--lg-font-size-xs);
+  color: var(--lg-color-text-secondary);
+  line-height: 1.6;
+  margin-top: 2px;
+}
+
+.wall-card__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lg-space-3);
+  padding: var(--lg-space-4);
+  border-radius: var(--lg-radius-md);
+  border: 1px dashed color-mix(in srgb, var(--lg-color-text) 14%, transparent);
+  min-height: 96px;
+  justify-content: center;
+}
+
+.wall-card__preview--wide {
+  align-items: stretch;
+}
+
+.wall-card__foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wall-card__code {
+  margin-top: 2px;
+}
+
+/* 卡片内预览的底部标签栏：fixed 改为局部绝对定位 */
+.wall-card__preview--tabbar {
+  position: relative;
+  height: 118px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.wall-card__preview--tabbar .lg-tabbar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+}
+
+/* 卡片内预览的导航栏：取消 sticky，随卡片流动 */
+.wall-card__preview .lg-navbar {
+  position: relative;
+  width: 100%;
+}
+
+/* ===== 设计令牌 ===== */
+.token-tip {
+  font-size: var(--lg-font-size-xs);
+  color: var(--lg-color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ===== 页脚 ===== */
+.site-foot {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--lg-space-6) var(--lg-space-5) 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lg-space-3);
+  text-align: center;
+  border-top: 1px solid color-mix(in srgb, var(--lg-color-text) 10%, transparent);
+}
+
+.site-foot__title {
+  font-size: var(--lg-font-size-md);
+  font-weight: 700;
+  color: var(--lg-color-text);
+}
+
+.site-foot__meta {
+  font-size: var(--lg-font-size-sm);
+  color: var(--lg-color-text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+}
+
+.site-foot__meta a {
+  color: var(--lg-color-accent);
+  text-decoration: none;
+}
+
+.site-foot__meta a:hover {
+  text-decoration: underline;
+}
+
+.site-foot__copy {
+  font-size: var(--lg-font-size-xs);
+  color: var(--lg-color-text-secondary);
+  opacity: 0.8;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .site-page {
+    padding: var(--lg-space-4) var(--lg-space-3) 48px;
+    gap: 56px;
+  }
+
+  .wall-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-foot {
+    padding: var(--lg-space-5) var(--lg-space-3) 56px;
+  }
+}

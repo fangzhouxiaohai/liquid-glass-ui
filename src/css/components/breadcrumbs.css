@@ -1,0 +1,43 @@
+/**
+ * 面包屑组件
+ * 结构：nav.lg-breadcrumbs > .lg-breadcrumbs__item（a 或 span）+ __sep 分隔符
+ * 末项为当前页，弱化显示；链接悬停提亮。
+ */
+
+.lg-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--lg-space-2);
+  font-size: var(--lg-font-size-sm);
+}
+
+.lg-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lg-space-2);
+  color: var(--lg-color-text-secondary);
+  text-decoration: none;
+  transition: color var(--lg-duration-fast) var(--lg-ease-standard);
+}
+
+a.lg-breadcrumbs__item:hover {
+  color: var(--lg-color-accent);
+}
+
+a.lg-breadcrumbs__item:focus-visible {
+  outline: 2.5px solid var(--lg-color-accent);
+  outline-offset: 3px;
+  border-radius: var(--lg-radius-xs);
+}
+
+.lg-breadcrumbs__item[aria-current="page"] {
+  color: var(--lg-color-text);
+  font-weight: 600;
+}
+
+.lg-breadcrumbs__sep {
+  color: var(--lg-color-text-secondary);
+  opacity: 0.6;
+  user-select: none;
+}

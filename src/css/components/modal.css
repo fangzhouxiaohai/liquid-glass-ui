@@ -1,0 +1,120 @@
+/**
+ * 弹窗组件
+ * 结构：.lg-modal（根，data-open 控制显隐）> .lg-modal__backdrop（遮罩）+ .lg-modal__panel（玻璃面板）
+ * 动效：遮罩淡入 + 面板液态凝聚入场（缩放 + 去模糊 + 弹簧），由 JS 弹簧引擎驱动
+ */
+
+.lg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lg-space-4);
+  visibility: hidden;
+  pointer-events: none;
+}
+.lg-modal[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lg-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.32);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity var(--lg-duration-base) var(--lg-ease-out);
+}
+.lg-modal[data-open="true"] .lg-modal__backdrop {
+  opacity: 1;
+}
+
+.lg-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(480px, 100%);
+  max-height: min(78vh, 640px);
+  overflow-y: auto;
+  padding: var(--lg-space-5);
+  border-radius: var(--lg-radius-lg);
+  opacity: 0;
+  transform: scale(0.86) translateY(24px);
+  transition:
+    opacity var(--lg-duration-base) var(--lg-ease-out),
+    transform var(--lg-duration-base) var(--lg-spring-base);
+}
+.lg-modal[data-open="true"] .lg-modal__panel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.lg-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lg-space-3);
+}
+
+.lg-modal__title {
+  font-size: var(--lg-font-size-lg);
+  font-weight: 700;
+}
+
+.lg-modal__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  border-radius: var(--lg-radius-full);
+  background: color-mix(in srgb, var(--lg-color-surface) 40%, transparent);
+  color: var(--lg-color-text-secondary);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    color var(--lg-duration-fast) var(--lg-ease-standard),
+    transform var(--lg-duration-fast) var(--lg-spring-fast);
+}
+.lg-modal__close:hover {
+  color: var(--lg-color-text);
+}
+.lg-modal__close:active {
+  transform: scale(0.9);
+}
+
+.lg-modal__body {
+  margin-top: var(--lg-space-3);
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-md);
+}
+
+.lg-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--lg-space-2);
+  margin-top: var(--lg-space-5);
+}
+
+/* 移动端弹窗贴底变为抽屉形态 */
+@media (max-width: 600px) {
+  .lg-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .lg-modal__panel {
+    width: 100%;
+    max-height: 86vh;
+    border-radius: var(--lg-radius-lg) var(--lg-radius-lg) 0 0;
+    padding-bottom: calc(var(--lg-space-5) + env(safe-area-inset-bottom, 0px));
+    transform: scale(1) translateY(100%);
+  }
+  .lg-modal[data-open="true"] .lg-modal__panel {
+    transform: scale(1) translateY(0);
+  }
+}

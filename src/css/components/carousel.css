@@ -1,0 +1,113 @@
+/**
+ * 轮播组件
+ * 结构：.lg-carousel > __track > __slide × N + __nav（prev/next）+ __dots
+ * 轨道以 transform 平移切换；圆点与箭头由 carousel.js 驱动。
+ */
+
+.lg-carousel {
+  position: relative;
+  border-radius: var(--lg-radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow: 0 20px 48px -26px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+}
+
+.lg-carousel__track {
+  display: flex;
+  transition: transform var(--lg-duration-slow) var(--lg-ease-out);
+  will-change: transform;
+}
+
+.lg-carousel__slide {
+  flex: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: var(--lg-space-5);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--lg-color-surface) 52%, transparent),
+      color-mix(in srgb, var(--lg-color-accent) 16%, transparent)
+    );
+  color: var(--lg-color-text);
+  font-size: var(--lg-font-size-lg);
+  font-weight: 700;
+  text-align: center;
+  user-select: none;
+}
+
+/* 玻璃导航箭头 */
+.lg-carousel__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lg-color-surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+  color: var(--lg-color-text);
+  font-size: var(--lg-font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--lg-duration-fast) var(--lg-ease-standard),
+    transform var(--lg-duration-fast) var(--lg-spring-fast);
+}
+.lg-carousel__nav:hover {
+  background: color-mix(in srgb, var(--lg-color-surface) 72%, transparent);
+}
+.lg-carousel__nav:active {
+  transform: translateY(-50%) scale(0.88);
+}
+.lg-carousel__nav:focus-visible {
+  outline: 2.5px solid var(--lg-color-accent);
+  outline-offset: 2px;
+}
+.lg-carousel__nav--prev {
+  left: var(--lg-space-3);
+}
+.lg-carousel__nav--next {
+  right: var(--lg-space-3);
+}
+
+/* 指示圆点 */
+.lg-carousel__dots {
+  position: absolute;
+  left: 50%;
+  bottom: var(--lg-space-3);
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--lg-space-2);
+  padding: 6px 10px;
+  border-radius: var(--lg-radius-full);
+  background: color-mix(in srgb, var(--lg-color-surface) 40%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+}
+
+.lg-carousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition:
+    background-color var(--lg-duration-fast) var(--lg-ease-standard),
+    transform var(--lg-duration-base) var(--lg-spring-base);
+}
+.lg-carousel__dot--active {
+  background: var(--lg-color-accent);
+  transform: scale(1.35);
+}

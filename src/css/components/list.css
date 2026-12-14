@@ -1,0 +1,100 @@
+/**
+ * 列表组件
+ * 结构：.lg-list > .lg-list__section（可选分组头）+ .lg-list__item
+ * 列表项含 __icon、文本、__meta 右侧附加信息、__chevron 指示；
+ * __item--clickable 提供悬停与按压反馈，--danger 语义色。
+ */
+
+.lg-list {
+  border-radius: var(--lg-radius-md);
+  background: color-mix(in srgb, var(--lg-color-surface) 34%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.6)),
+    0 18px 44px -24px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+  overflow: hidden;
+}
+
+.lg-list__section {
+  padding: var(--lg-space-2) var(--lg-space-4);
+  background: color-mix(in srgb, var(--lg-color-surface) 26%, transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, calc(var(--lg-edge-light) * 0.6));
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.lg-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-3);
+  width: 100%;
+  padding: var(--lg-space-3) var(--lg-space-4);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, calc(var(--lg-edge-light) * 0.4));
+  background: transparent;
+  color: var(--lg-color-text);
+  font: inherit;
+  font-size: var(--lg-font-size-md);
+  text-align: left;
+  transition: background-color var(--lg-duration-fast) var(--lg-ease-standard);
+}
+
+.lg-list__item:last-child {
+  border-bottom: 0;
+}
+
+.lg-list__item--clickable {
+  cursor: pointer;
+}
+.lg-list__item--clickable:hover {
+  background: color-mix(in srgb, var(--lg-color-surface) 34%, transparent);
+}
+.lg-list__item--clickable:active {
+  background: color-mix(in srgb, var(--lg-color-surface) 48%, transparent);
+}
+.lg-list__item--clickable:focus-visible {
+  outline: 2.5px solid var(--lg-color-accent);
+  outline-offset: -2.5px;
+}
+
+.lg-list__item--danger {
+  color: var(--lg-color-danger);
+}
+
+.lg-list__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--lg-radius-xs);
+  background: color-mix(in srgb, var(--lg-color-surface) 46%, transparent);
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-md);
+}
+
+.lg-list__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-list__meta {
+  flex: none;
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-list__chevron {
+  flex: none;
+  color: var(--lg-color-text-secondary);
+  opacity: 0.7;
+}

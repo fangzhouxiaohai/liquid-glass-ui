@@ -1,0 +1,70 @@
+/**
+ * liquid-glass-ui 设计令牌
+ * 所有令牌以 --lg- 前缀命名，组件层只消费令牌，不写死数值。
+ * 分类：玻璃材质 / 圆角 / 间距 / 字号 / 动效曲线 / 时长 / 触控目标。
+ */
+
+:root {
+  /* ===== 玻璃材质令牌 ===== */
+  /* 背景模糊半径：标准玻璃与厚玻璃（弹窗、抽屉等浮层用） */
+  --lg-glass-blur: 22px;
+  --lg-glass-blur-thick: 44px;
+  /* 背景饱和度与亮度：液态玻璃的"透色"关键，饱和度让背后色彩渗入玻璃 */
+  --lg-glass-saturate: 185%;
+  --lg-glass-brightness: 1.06;
+  /* 玻璃表面白色薄染浓度（浅色主题偏亮，深色主题在 02-themes.css 中覆盖） */
+  --lg-glass-tint: 0.1;
+  /* 边缘高光线强度：模拟玻璃切边的受光 */
+  --lg-edge-light: 0.4;
+  /* 顶部内高光强度：模拟玻璃上缘的镜面反射 */
+  --lg-inner-highlight: 0.55;
+  /* 镜面光斑强度：跟随光源的高光团浓度 */
+  --lg-specular-strength: 0.4;
+  /* 外阴影颜色（RGB 分量，供 rgba() 拼接） */
+  --lg-shadow-color: 15, 23, 42;
+
+  /* ===== 圆角令牌 ===== */
+  --lg-radius-xs: 8px;
+  --lg-radius-sm: 12px;
+  --lg-radius-md: 18px;
+  --lg-radius-lg: 26px;
+  --lg-radius-full: 999px;
+
+  /* ===== 间距令牌 ===== */
+  --lg-space-1: 4px;
+  --lg-space-2: 8px;
+  --lg-space-3: 12px;
+  --lg-space-4: 16px;
+  --lg-space-5: 24px;
+  --lg-space-6: 32px;
+
+  /* ===== 字号令牌 ===== */
+  --lg-font-size-xs: 12px;
+  --lg-font-size-sm: 13px;
+  --lg-font-size-md: 15px;
+  --lg-font-size-lg: 18px;
+  --lg-font-size-xl: 22px;
+
+  /* ===== 动效曲线令牌 ===== */
+  /* 弹簧曲线：iOS 风格过冲回弹，用于按压、开关、指示器滑动 */
+  --lg-spring-fast: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lg-spring-base: cubic-bezier(0.22, 1.4, 0.36, 1);
+  --lg-spring-slow: cubic-bezier(0.16, 1.28, 0.3, 1);
+  /* 缓动曲线：入场、退场、形变过渡 */
+  --lg-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --lg-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --lg-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ===== 时长令牌 ===== */
+  --lg-duration-instant: 90ms;
+  --lg-duration-fast: 180ms;
+  --lg-duration-base: 340ms;
+  --lg-duration-slow: 580ms;
+
+  /* ===== 触控与光源 ===== */
+  /* 移动端最小触控目标（iOS 人机指南 44px） */
+  --lg-touch-target: 44px;
+  /* 光源默认坐标：镜面高光初始位置（百分比，由光源跟随模块动态更新） */
+  --lg-light-x: 30%;
+  --lg-light-y: -10%;
+}

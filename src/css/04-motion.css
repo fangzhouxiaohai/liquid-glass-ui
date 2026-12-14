@@ -1,0 +1,90 @@
+/**
+ * 动效层：关键帧、入场退场工具类、液态形变与高光扫过
+ * 所有动画消费 01-tokens.css 的曲线与时长令牌；
+ * 减动效降级在 05-a11y.css 中统一处理。
+ */
+
+/* ===== 液态形变：边框半径有机 morph，用于装饰团与头像光环 ===== */
+@keyframes lg-liquid-morph {
+  0%   { border-radius: 58% 42% 55% 45% / 52% 48% 52% 48%; }
+  25%  { border-radius: 45% 55% 48% 52% / 58% 42% 60% 40%; }
+  50%  { border-radius: 52% 48% 60% 40% / 45% 55% 45% 55%; }
+  75%  { border-radius: 48% 52% 42% 58% / 55% 45% 52% 48%; }
+  100% { border-radius: 58% 42% 55% 45% / 52% 48% 52% 48%; }
+}
+.lg-blob {
+  animation: lg-liquid-morph 9s var(--lg-ease-in-out) infinite;
+}
+
+/* ===== 高光扫过：入场或悬停时一道镜面光带掠过玻璃表面 ===== */
+@keyframes lg-specular-sweep {
+  0%   { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
+  16%  { opacity: 0.9; }
+  100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+.lg-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.lg-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -24%;
+  z-index: 3;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 58%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+.lg-sweep.lg-sweep--run::after {
+  animation: lg-specular-sweep var(--lg-duration-slow) var(--lg-ease-out);
+}
+
+/* ===== 玻璃入场：上浮 + 缩放缓动 + 去模糊，模拟液态凝聚成形 ===== */
+@keyframes lg-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+.lg-enter {
+  animation: lg-entrance var(--lg-duration-slow) var(--lg-spring-slow) both;
+}
+
+/* 交错入场：子元素依次凝聚，最多 8 项 */
+.lg-enter-stagger > * {
+  animation: lg-entrance var(--lg-duration-slow) var(--lg-spring-slow) both;
+}
+.lg-enter-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.lg-enter-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.lg-enter-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.lg-enter-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.lg-enter-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.lg-enter-stagger > *:nth-child(6) { animation-delay: 300ms; }
+.lg-enter-stagger > *:nth-child(7) { animation-delay: 360ms; }
+.lg-enter-stagger > *:nth-child(8) { animation-delay: 420ms; }
+
+/* ===== 悬浮漂移：装饰性玻璃件的缓慢浮动 ===== */
+@keyframes lg-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+.lg-float {
+  animation: lg-float 6s var(--lg-ease-in-out) infinite;
+}
+
+/* ===== 微光 shimmer：进度条与骨架的高光流动 ===== */
+@keyframes lg-shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}

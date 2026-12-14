@@ -1,0 +1,168 @@
+/**
+ * 按钮组件
+ * 变体：solid 实色 / tinted 染色玻璃 / ghost 纯玻璃 / danger 危险
+ * 尺寸：sm / md（默认）/ lg
+ * 状态：悬停增亮并扫过光带、按压压缩回弹（弹簧）、加载旋转环、禁用置灰
+ * 用法：<button class="lg-button lg-button--solid"><span class="lg-button__label">文字</span><span class="lg-button__spinner"></span></button>
+ */
+
+.lg-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lg-space-2);
+  padding: 10px 20px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--lg-radius-full);
+  font: inherit;
+  font-size: var(--lg-font-size-md);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--lg-color-text);
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--lg-duration-fast) var(--lg-spring-fast),
+    box-shadow var(--lg-duration-base) var(--lg-ease-out),
+    background-color var(--lg-duration-fast) var(--lg-ease-standard),
+    border-color var(--lg-duration-fast) var(--lg-ease-standard),
+    filter var(--lg-duration-fast) var(--lg-ease-standard);
+}
+
+/* ===== 变体 ===== */
+
+/* 实色：强调色填充，顶部玻璃高光模拟液面反光 */
+.lg-button--solid {
+  color: var(--lg-color-accent-contrast);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.16) 100%),
+    var(--lg-color-accent);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    0 6px 18px -6px color-mix(in srgb, var(--lg-color-accent) 65%, transparent);
+}
+
+/* 染色玻璃：半透明强调色玻璃底，透色明显 */
+.lg-button--tinted {
+  color: var(--lg-color-accent);
+  background: color-mix(in srgb, var(--lg-color-accent) 15%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  border-color: color-mix(in srgb, var(--lg-color-accent) 32%, transparent);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+/* 纯玻璃：无色玻璃底，适合次要操作 */
+.lg-button--ghost {
+  color: var(--lg-color-text);
+  background: color-mix(in srgb, var(--lg-color-surface) 38%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border-color: rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.8)),
+    0 4px 14px -8px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+}
+
+/* 危险操作 */
+.lg-button--danger {
+  color: #fff;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.14) 100%),
+    var(--lg-color-danger);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 6px 18px -6px color-mix(in srgb, var(--lg-color-danger) 60%, transparent);
+}
+
+/* ===== 尺寸 ===== */
+.lg-button--sm {
+  padding: 6px 14px;
+  min-height: 32px;
+  font-size: var(--lg-font-size-sm);
+}
+.lg-button--lg {
+  padding: 13px 26px;
+  min-height: 48px;
+  font-size: var(--lg-font-size-lg);
+}
+
+/* ===== 交互状态 ===== */
+.lg-button:hover {
+  filter: brightness(1.06);
+}
+.lg-button--solid:hover,
+.lg-button--danger:hover {
+  transform: translateY(-1px);
+}
+.lg-button:active {
+  transform: scale(0.96);
+}
+
+/* 悬停光带扫过 */
+.lg-button::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: 3;
+  background: linear-gradient(
+    105deg,
+    transparent 44%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 56%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.lg-button:hover::after {
+  animation: lg-specular-sweep var(--lg-duration-slow) var(--lg-ease-out);
+}
+
+/* 禁用 */
+.lg-button:disabled,
+.lg-button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+}
+.lg-button:disabled:active {
+  transform: none;
+}
+
+/* ===== 加载态：文字隐去，中心旋转环 ===== */
+.lg-button--loading {
+  pointer-events: none;
+}
+.lg-button--loading .lg-button__label {
+  opacity: 0;
+}
+.lg-button__spinner {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  animation: lg-spin 0.75s linear infinite;
+}
+.lg-button--loading .lg-button__spinner {
+  display: block;
+}
+
+@keyframes lg-spin {
+  to { transform: rotate(360deg); }
+}

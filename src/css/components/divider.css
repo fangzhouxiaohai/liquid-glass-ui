@@ -1,0 +1,58 @@
+/**
+ * 分割线组件
+ * 结构：.lg-divider（元素文本即分隔标签，可省略）
+ * 两端渐隐的发光细线；--dashed 虚线变体；--vertical 竖线变体。
+ */
+
+.lg-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-3);
+  margin: var(--lg-space-4) 0;
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-xs);
+  letter-spacing: 0.08em;
+}
+
+.lg-divider::before,
+.lg-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.2)) 30%,
+    rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.2)) 70%,
+    transparent
+  );
+}
+
+.lg-divider--dashed::before,
+.lg-divider--dashed::after {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.2)) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* 竖线：置于横向布局容器中，自身撑满高度 */
+.lg-divider--vertical {
+  align-self: stretch;
+  flex-direction: column;
+  gap: var(--lg-space-3);
+  margin: 0 var(--lg-space-4);
+}
+.lg-divider--vertical::before,
+.lg-divider--vertical::after {
+  width: 1px;
+  height: auto;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.2)) 30%,
+    rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.2)) 70%,
+    transparent
+  );
+}

@@ -1,0 +1,116 @@
+/**
+ * 演示页共享布局样式（不属于库本体，仅演示使用）
+ * 依赖 liquid-glass.css 的 --lg-* 令牌。
+ */
+
+.demo-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--lg-space-6) var(--lg-space-5) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-6);
+}
+
+.demo-page--narrow {
+  max-width: 560px;
+}
+
+.demo-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-3);
+}
+
+.demo-hero__title {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--lg-color-text);
+}
+
+.demo-hero__sub {
+  font-size: var(--lg-font-size-md);
+  color: var(--lg-color-text-secondary);
+  max-width: 560px;
+}
+
+.demo-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+}
+
+.demo-section__title {
+  font-size: var(--lg-font-size-xl);
+  font-weight: 700;
+  color: var(--lg-color-text);
+}
+
+.demo-section__desc {
+  font-size: var(--lg-font-size-sm);
+  color: var(--lg-color-text-secondary);
+  margin-top: -8px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--lg-space-4);
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lg-space-3);
+}
+
+.demo-card {
+  padding: var(--lg-space-5);
+}
+
+.demo-stat__value {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--lg-color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-stat__delta {
+  font-size: var(--lg-font-size-xs);
+  font-weight: 700;
+  color: var(--lg-color-success);
+}
+
+.demo-stat__delta--down {
+  color: var(--lg-color-danger);
+}
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  padding: var(--lg-space-5);
+}
+
+.demo-note {
+  font-size: var(--lg-font-size-xs);
+  color: var(--lg-color-text-secondary);
+}
+
+.demo-foot {
+  padding: var(--lg-space-5) 0 var(--lg-space-6);
+  text-align: center;
+  font-size: var(--lg-font-size-xs);
+  color: var(--lg-color-text-secondary);
+}
+
+@media (max-width: 640px) {
+  .demo-page {
+    padding: var(--lg-space-4) var(--lg-space-3) 120px;
+  }
+  .demo-hero__title {
+    font-size: 26px;
+  }
+}

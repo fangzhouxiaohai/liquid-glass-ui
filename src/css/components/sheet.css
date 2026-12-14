@@ -1,0 +1,91 @@
+/**
+ * 底部抽屉组件（移动端核心交互）
+ * 结构：.lg-sheet（根，data-open 控制）> .lg-sheet__backdrop + .lg-sheet__panel
+ * 动效：面板自底部滑入带弹簧过冲，顶部带玻璃拖拽指示条
+ */
+
+.lg-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  visibility: hidden;
+  pointer-events: none;
+}
+.lg-sheet[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lg-sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.32);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity var(--lg-duration-base) var(--lg-ease-out);
+}
+.lg-sheet[data-open="true"] .lg-sheet__backdrop {
+  opacity: 1;
+}
+
+.lg-sheet__panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: var(--lg-space-2) var(--lg-space-4)
+    calc(var(--lg-space-5) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--lg-radius-lg) var(--lg-radius-lg) 0 0;
+  transform: translateY(100%);
+  transition: transform var(--lg-duration-slow) var(--lg-spring-slow);
+}
+.lg-sheet[data-open="true"] .lg-sheet__panel {
+  transform: translateY(0);
+}
+
+/* 拖拽指示条 */
+.lg-sheet__grabber {
+  width: 38px;
+  height: 5px;
+  margin: var(--lg-space-2) auto var(--lg-space-3);
+  border-radius: var(--lg-radius-full);
+  background: color-mix(in srgb, var(--lg-color-text) 22%, transparent);
+}
+
+.lg-sheet__title {
+  font-size: var(--lg-font-size-lg);
+  font-weight: 700;
+  padding-bottom: var(--lg-space-2);
+}
+
+.lg-sheet__body {
+  color: var(--lg-color-text-secondary);
+}
+
+/* 抽屉内操作行 */
+.lg-sheet__action {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-3);
+  width: 100%;
+  padding: var(--lg-space-3) var(--lg-space-2);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--lg-color-text) 8%, transparent);
+  background: transparent;
+  color: var(--lg-color-text);
+  font: inherit;
+  font-size: var(--lg-font-size-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--lg-duration-fast) var(--lg-ease-standard);
+}
+.lg-sheet__action:hover {
+  background: color-mix(in srgb, var(--lg-color-surface) 30%, transparent);
+}
+.lg-sheet__action--danger {
+  color: var(--lg-color-danger);
+}

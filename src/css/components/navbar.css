@@ -1,0 +1,212 @@
+/**
+ * 导航栏组件（含移动端底部标签栏）
+ * 常态为轻量玻璃，滚动后 JS 添加 .lg-navbar--scrolled 加浓模糊，
+ * 模拟 iOS 导航栏随内容滚动的材质渐变。
+ * 窄视口（≤768px）下链接收起为菜单按钮，点击展开玻璃下拉。
+ */
+
+.lg-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-3);
+  padding: 10px var(--lg-space-5);
+  background: color-mix(in srgb, var(--lg-color-surface) 30%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  transition:
+    background var(--lg-duration-base) var(--lg-ease-out),
+    box-shadow var(--lg-duration-base) var(--lg-ease-out);
+}
+
+/* 滚动加浓态 */
+.lg-navbar--scrolled {
+  background: color-mix(in srgb, var(--lg-color-surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: 0 10px 34px -14px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+}
+
+.lg-navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--lg-font-size-lg);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--lg-color-text);
+  text-decoration: none;
+}
+
+.lg-navbar__logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(
+    135deg,
+    var(--lg-color-accent),
+    color-mix(in srgb, var(--lg-color-accent) 35%, #ff7ac6)
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    0 4px 12px -4px color-mix(in srgb, var(--lg-color-accent) 70%, transparent);
+}
+
+.lg-navbar__links {
+  display: flex;
+  gap: var(--lg-space-1);
+  margin-left: auto;
+}
+
+.lg-navbar__link {
+  padding: 8px 14px;
+  border-radius: var(--lg-radius-full);
+  font-size: var(--lg-font-size-sm);
+  font-weight: 600;
+  color: var(--lg-color-text-secondary);
+  text-decoration: none;
+  transition:
+    color var(--lg-duration-fast) var(--lg-ease-standard),
+    background-color var(--lg-duration-fast) var(--lg-ease-standard);
+}
+.lg-navbar__link:hover {
+  color: var(--lg-color-text);
+  background: color-mix(in srgb, var(--lg-color-surface) 42%, transparent);
+}
+.lg-navbar__link--active {
+  color: var(--lg-color-accent);
+  background: var(--lg-color-accent-soft);
+}
+
+.lg-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-2);
+  margin-left: var(--lg-space-3);
+}
+
+/* 窄视口菜单按钮：默认隐藏 */
+.lg-navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  border-radius: var(--lg-radius-sm);
+  background: color-mix(in srgb, var(--lg-color-surface) 40%, transparent);
+  color: var(--lg-color-text);
+  font-size: 18px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 768px) {
+  .lg-navbar__links {
+    display: none;
+  }
+  .lg-navbar__toggle {
+    display: inline-flex;
+  }
+  /* 展开态：玻璃下拉面板 */
+  .lg-navbar--menu-open .lg-navbar__links {
+    display: flex;
+    position: absolute;
+    top: calc(100% + var(--lg-space-2));
+    left: var(--lg-space-3);
+    right: var(--lg-space-3);
+    flex-direction: column;
+    padding: var(--lg-space-2);
+    border-radius: var(--lg-radius-md);
+    background: color-mix(in srgb, var(--lg-color-surface) 62%, transparent);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, var(--lg-inner-highlight)),
+      0 18px 44px -16px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+    animation: lg-entrance var(--lg-duration-base) var(--lg-spring-base) both;
+  }
+  .lg-navbar--menu-open .lg-navbar__link {
+    padding: var(--lg-space-3);
+  }
+}
+
+/* ===== 移动端底部标签栏：厚玻璃悬浮岛 ===== */
+.lg-tabbar {
+  position: fixed;
+  left: var(--lg-space-3);
+  right: var(--lg-space-3);
+  bottom: var(--lg-space-3);
+  bottom: calc(var(--lg-space-3) + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  padding: 6px;
+  border-radius: var(--lg-radius-lg);
+  background: color-mix(in srgb, var(--lg-color-surface) 46%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--lg-inner-highlight)),
+    0 16px 40px -14px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+}
+
+.lg-tabbar__item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: var(--lg-radius-md);
+  background: transparent;
+  color: var(--lg-color-text-secondary);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lg-duration-fast) var(--lg-ease-standard),
+    transform var(--lg-duration-fast) var(--lg-spring-fast);
+}
+.lg-tabbar__item:active {
+  transform: scale(0.92);
+}
+.lg-tabbar__icon {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform var(--lg-duration-base) var(--lg-spring-base);
+}
+.lg-tabbar__item--active {
+  color: var(--lg-color-accent);
+}
+.lg-tabbar__item--active .lg-tabbar__icon {
+  transform: translateY(-1px) scale(1.12);
+}
+/* 激活项底部液滴指示 */
+.lg-tabbar__item--active::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 16px;
+  height: 3px;
+  border-radius: var(--lg-radius-full);
+  background: var(--lg-color-accent);
+  transform: translateX(-50%);
+  animation: lg-tabbar-drop var(--lg-duration-base) var(--lg-spring-base) both;
+}
+
+@keyframes lg-tabbar-drop {
+  from { width: 4px; opacity: 0; }
+  to   { width: 16px; opacity: 1; }
+}

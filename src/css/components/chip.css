@@ -1,0 +1,77 @@
+/**
+ * 标签组件（Chip）
+ * 结构：.lg-chip > __dot（可选）+ 文本 + .lg-chip__close（可选）
+ * 玻璃胶囊形态；可关闭标签点击关闭按钮后以收缩动画移除（chip.js）。
+ */
+
+.lg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lg-space-2);
+  padding: 7px 12px;
+  border-radius: var(--lg-radius-full);
+  background: color-mix(in srgb, var(--lg-color-surface) 40%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.7));
+  color: var(--lg-color-text);
+  font-size: var(--lg-font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lg-chip--accent {
+  background: var(--lg-color-accent-soft);
+  border-color: color-mix(in srgb, var(--lg-color-accent) 30%, transparent);
+  color: var(--lg-color-accent);
+}
+
+.lg-chip--solid {
+  background: var(--lg-color-accent);
+  border-color: var(--lg-color-accent);
+  color: var(--lg-color-accent-contrast);
+}
+
+.lg-chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lg-chip__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    background-color var(--lg-duration-fast) var(--lg-ease-standard),
+    opacity var(--lg-duration-fast) var(--lg-ease-standard);
+}
+.lg-chip__close:hover {
+  background: color-mix(in srgb, var(--lg-color-text) 14%, transparent);
+  opacity: 1;
+}
+
+/* 移除动画：chip.js 添加此类后于动画结束移除节点 */
+.lg-chip--removing {
+  animation: lg-chip-out var(--lg-duration-fast) var(--lg-ease-in-out) both;
+}
+
+@keyframes lg-chip-out {
+  to {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}

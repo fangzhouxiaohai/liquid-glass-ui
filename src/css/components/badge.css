@@ -1,0 +1,71 @@
+/**
+ * 徽章组件
+ * 薄玻璃圆点或胶囊，可带计数与呼吸脉冲（在线状态）
+ */
+
+.lg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--lg-radius-full);
+  font-size: var(--lg-font-size-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--lg-color-text);
+  white-space: nowrap;
+}
+
+.lg-badge--dot {
+  padding: 0;
+  width: 9px;
+  height: 9px;
+}
+
+/* 计数徽章：强调色实底 */
+.lg-badge--count {
+  color: var(--lg-color-accent-contrast);
+  background: var(--lg-color-accent);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 3px 10px -3px color-mix(in srgb, var(--lg-color-accent) 70%, transparent);
+}
+
+/* 语义色徽章 */
+.lg-badge--success {
+  color: var(--lg-color-success);
+  background: color-mix(in srgb, var(--lg-color-success) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lg-color-success) 30%, transparent);
+}
+.lg-badge--warning {
+  color: var(--lg-color-warning);
+  background: color-mix(in srgb, var(--lg-color-warning) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lg-color-warning) 32%, transparent);
+}
+.lg-badge--danger {
+  color: var(--lg-color-danger);
+  background: color-mix(in srgb, var(--lg-color-danger) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lg-color-danger) 30%, transparent);
+}
+
+/* 在线状态点：呼吸脉冲 */
+.lg-badge--pulse {
+  position: relative;
+}
+.lg-badge--pulse.lg-badge--dot {
+  background: var(--lg-color-success);
+}
+.lg-badge--pulse::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--lg-color-success);
+  animation: lg-badge-pulse 1.8s var(--lg-ease-out) infinite;
+}
+
+@keyframes lg-badge-pulse {
+  0%   { transform: scale(0.7); opacity: 0.9; }
+  80%  { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}

@@ -1,0 +1,55 @@
+/**
+ * 评分组件
+ * 结构：.lg-rating（data-lg-rating 记录当前值）> button.lg-rating__star × N
+ * 悬停预览由 rating.js 添加 __star--hover；选中态强调色并发光。
+ */
+
+.lg-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lg-space-1);
+}
+
+.lg-rating__star {
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--lg-color-text-secondary) 55%, transparent);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color var(--lg-duration-fast) var(--lg-ease-standard),
+    transform var(--lg-duration-fast) var(--lg-spring-fast),
+    text-shadow var(--lg-duration-base) var(--lg-ease-out);
+}
+
+.lg-rating__star:hover {
+  transform: scale(1.15);
+}
+
+.lg-rating__star:active {
+  transform: scale(0.85);
+}
+
+.lg-rating__star:focus-visible {
+  outline: 2.5px solid var(--lg-color-accent);
+  outline-offset: 2px;
+  border-radius: var(--lg-radius-xs);
+}
+
+/* 选中与悬停预览：强调色 + 光晕 */
+.lg-rating__star--on,
+.lg-rating__star--hover {
+  color: var(--lg-color-accent);
+}
+.lg-rating__star--on {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--lg-color-accent) 65%, transparent);
+}
+
+.lg-rating__value {
+  margin-left: var(--lg-space-2);
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}

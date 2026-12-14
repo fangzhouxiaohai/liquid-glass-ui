@@ -1,0 +1,38 @@
+/**
+ * 按键组件（Kbd）
+ * 结构：<kbd class="lg-kbd">Ctrl</kbd>，可多枚连排表达组合键
+ * 玻璃键帽：内高光 + 底部厚度阴影；--ghost 变体用于行内弱提示。
+ */
+
+.lg-kbd {
+  display: inline-block;
+  min-width: 26px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--lg-color-surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.1));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.8)),
+    0 2px 0 rgba(var(--lg-shadow-color), calc(var(--lg-shadow-strength) * 0.6));
+  color: var(--lg-color-text);
+  font-family: inherit;
+  font-size: var(--lg-font-size-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.lg-kbd--ghost {
+  background: color-mix(in srgb, var(--lg-color-surface) 22%, transparent);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.5));
+  color: var(--lg-color-text-secondary);
+}
+
+/* 组合键连排时的间距 */
+.lg-kbd + .lg-kbd {
+  margin-left: 6px;
+}

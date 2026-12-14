@@ -1,0 +1,70 @@
+/**
+ * 卡片组件
+ * 玻璃基体由叠加 .lg-glass 提供，卡片类负责布局、层级与专属修饰。
+ * 交互卡片叠加 .lg-glass--interactive 获得悬停上浮；
+ * 3D 倾斜由 JS tilt 模块写入 transform。
+ */
+
+.lg-card {
+  border-radius: var(--lg-radius-lg);
+  padding: var(--lg-space-5);
+  color: var(--lg-color-text);
+}
+
+/* 主打卡片：更大内边距与标题层级 */
+.lg-card--hero {
+  padding: var(--lg-space-6);
+}
+
+.lg-card__title {
+  font-size: var(--lg-font-size-lg);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.lg-card__subtitle {
+  margin-top: var(--lg-space-1);
+  font-size: var(--lg-font-size-sm);
+  color: var(--lg-color-text-secondary);
+}
+
+.lg-card__body {
+  margin-top: var(--lg-space-3);
+}
+
+.lg-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-2);
+  margin-top: var(--lg-space-4);
+}
+
+/* 统计卡片：数字突出 */
+.lg-card__stat {
+  font-size: var(--lg-font-size-xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+.lg-card__stat-label {
+  font-size: var(--lg-font-size-xs);
+  color: var(--lg-color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* 3D 倾斜：transform 由 JS 写入，此处声明合成层提示 */
+.lg-card--tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* 列表项式卡片 */
+.lg-card--list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-3);
+  padding: var(--lg-space-3) var(--lg-space-4);
+  border-radius: var(--lg-radius-md);
+}

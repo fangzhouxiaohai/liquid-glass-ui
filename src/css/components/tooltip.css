@@ -1,0 +1,55 @@
+/**
+ * 提示气泡组件（纯 CSS，无需 JS）
+ * 结构：.lg-tooltip（附加 data-lg-tooltip 文案）包裹任意交互元素
+ * 悬停或键盘聚焦时以弹簧曲线浮现厚玻璃气泡；--bottom 变体向下弹出。
+ */
+
+.lg-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.lg-tooltip::after {
+  content: attr(data-lg-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 40;
+  padding: 7px 11px;
+  border-radius: var(--lg-radius-xs);
+  background: color-mix(in srgb, var(--lg-color-surface) 74%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--lg-inner-highlight)),
+    0 12px 30px -12px rgba(var(--lg-shadow-color), var(--lg-shadow-strength));
+  color: var(--lg-color-text);
+  font-size: var(--lg-font-size-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(5px) scale(0.94);
+  transition:
+    opacity var(--lg-duration-fast) var(--lg-ease-out),
+    transform var(--lg-duration-base) var(--lg-spring-base);
+}
+
+.lg-tooltip:hover::after,
+.lg-tooltip:focus-visible::after,
+.lg-tooltip:focus-within::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.lg-tooltip--bottom::after {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform: translateX(-50%) translateY(-5px) scale(0.94);
+}
+.lg-tooltip--bottom:hover::after,
+.lg-tooltip--bottom:focus-visible::after,
+.lg-tooltip--bottom:focus-within::after {
+  transform: translateX(-50%) translateY(0) scale(1);
+}

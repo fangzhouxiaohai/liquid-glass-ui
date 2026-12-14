@@ -1,0 +1,28 @@
+{
+  "name": "liquid-glass-ui",
+  "version": "1.1.0",
+  "description": "iOS 液态玻璃动效 UI 组件库，零依赖，支持 PC 与移动端",
+  "type": "module",
+  "private": true,
+  "main": "dist/liquid-glass.js",
+  "style": "dist/liquid-glass.css",
+  "exports": {
+    ".": {
+      "style": "./dist/liquid-glass.css",
+      "import": "./dist/liquid-glass.js"
+    },
+    "./css": "./dist/liquid-glass.css",
+    "./js": "./dist/liquid-glass.js"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:acceptance": "node tests/run-acceptance.mjs",
+    "test:website": "node tests/website-smoke.mjs",
+    "capture": "node tests/capture-shots.mjs",
+    "serve": "python -m http.server 8080 --directory ."
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>移动端演示 — liquid-glass-ui</title>
+  <link rel="stylesheet" href="../dist/liquid-glass.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div class="lg-wallpaper" aria-hidden="true"></div>
+
+  <!-- 顶部导航：窄视口下链接收起为玻璃菜单 -->
+  <nav class="lg-navbar">
+    <a class="lg-navbar__brand" href="mobile.html">
+      <span class="lg-navbar__logo" aria-hidden="true"></span>
+      液态玻璃
+    </a>
+    <div class="lg-navbar__links">
+      <a class="lg-navbar__link lg-navbar__link--active" href="#top">首页</a>
+      <a class="lg-navbar__link" href="#sec-settings">设置</a>
+      <a class="lg-navbar__link" href="pc.html">PC 版</a>
+    </div>
+    <div class="lg-navbar__actions">
+      <button type="button" class="lg-button lg-button--ghost lg-button--sm" data-lg-theme-toggle>
+        <span class="lg-button__label">主题</span>
+        <span class="lg-button__spinner" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="lg-navbar__toggle" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <main class="demo-page demo-page--narrow" id="top">
+    <section class="demo-hero">
+      <h1 class="demo-hero__title">快速控制面板</h1>
+      <p class="demo-hero__sub">移动端液态玻璃交互：底部标签栏、抽屉、开关与滑块的触控演示。</p>
+    </section>
+
+    <!-- 快捷操作：分段控制 + 抽屉与通知入口 -->
+    <section class="demo-section">
+      <div class="lg-card lg-glass lg-glass--interactive demo-card" data-lg-light data-lg-press>
+        <div class="lg-segmented" role="group" aria-label="排序方式">
+          <button type="button" class="lg-segmented__option lg-segmented__option--active" aria-pressed="true" data-value="time">时间</button>
+          <button type="button" class="lg-segmented__option" aria-pressed="false" data-value="hot">热度</button>
+          <button type="button" class="lg-segmented__option" aria-pressed="false" data-value="name">名称</button>
+          <span class="lg-segmented__indicator" aria-hidden="true"></span>
+        </div>
+        <div class="demo-row" style="margin-top: 16px;">
+          <button type="button" class="lg-button lg-button--solid" data-lg-sheet-open="#mobile-sheet">
+            <span class="lg-button__label">快捷设置</span>
+            <span class="lg-button__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lg-button lg-button--tinted" data-lg-toast-demo="已同步|所有设置已保存">
+            <span class="lg-button__label">发送通知</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 设置区：开关与滑块（截图 13 的裁剪目标） -->
+    <section class="demo-section" id="sec-settings">
+      <h2 class="demo-section__title">系统设置</h2>
+      <div class="lg-card lg-glass demo-card">
+        <div class="lg-setting-row">
+          <div>
+            <div class="lg-setting-row__label">无线局域网</div>
+            <div class="lg-setting-row__desc">已连接 Studio-5G</div>
+          </div>
+          <button type="button" class="lg-switch" role="switch" aria-checked="true" aria-label="无线局域网">
+            <span class="lg-switch__track" aria-hidden="true"></span>
+            <span class="lg-switch__thumb" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="lg-setting-row">
+          <div>
+            <div class="lg-setting-row__label">蓝牙</div>
+            <div class="lg-setting-row__desc">1 台设备已连接</div>
+          </div>
+          <button type="button" class="lg-switch" role="switch" aria-checked="true" aria-label="蓝牙">
+            <span class="lg-switch__track" aria-hidden="true"></span>
+            <span class="lg-switch__thumb" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="lg-setting-row">
+          <div>
+            <div class="lg-setting-row__label">勿扰模式</div>
+            <div class="lg-setting-row__desc">22:00 至 07:00 自动开启</div>
+          </div>
+          <button type="button" class="lg-switch" role="switch" aria-checked="false" aria-label="勿扰模式">
+            <span class="lg-switch__track" aria-hidden="true"></span>
+            <span class="lg-switch__thumb" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="lg-card lg-glass demo-card">
+        <div class="lg-slider">
+          <div class="lg-slider__head">
+            <span class="lg-slider__label">屏幕亮度</span>
+            <span class="lg-slider__value">75%</span>
+          </div>
+          <div class="lg-slider__track">
+            <input class="lg-slider__input" type="range" min="0" max="100" step="1" value="75" data-unit="%" aria-label="屏幕亮度" />
+            <span class="lg-slider__rail" aria-hidden="true"></span>
+            <span class="lg-slider__fill" aria-hidden="true"></span>
+            <span class="lg-slider__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="lg-slider" style="margin-top: 20px;">
+          <div class="lg-slider__head">
+            <span class="lg-slider__label">铃声音量</span>
+            <span class="lg-slider__value">60%</span>
+          </div>
+          <div class="lg-slider__track">
+            <input class="lg-slider__input" type="range" min="0" max="100" step="1" value="60" data-unit="%" aria-label="铃声音量" />
+            <span class="lg-slider__rail" aria-hidden="true"></span>
+            <span class="lg-slider__fill" aria-hidden="true"></span>
+            <span class="lg-slider__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="demo-foot">liquid-glass-ui — 底部标签栏与抽屉均为悬浮玻璃材质</footer>
+  </main>
+
+  <!-- 底部抽屉：快捷设置 -->
+  <div class="lg-sheet" id="mobile-sheet" role="dialog" aria-modal="true" aria-label="快捷设置">
+    <div class="lg-sheet__backdrop"></div>
+    <div class="lg-sheet__panel lg-glass lg-glass--thick">
+      <div class="lg-sheet__grabber" aria-hidden="true"></div>
+      <div class="lg-sheet__title">快捷设置</div>
+      <div class="lg-sheet__body">
+        <button type="button" class="lg-sheet__action">手电筒</button>
+        <button type="button" class="lg-sheet__action">隔空投送</button>
+        <button type="button" class="lg-sheet__action">个人热点</button>
+        <button type="button" class="lg-sheet__action" data-lg-sheet-close>屏幕镜像</button>
+        <button type="button" class="lg-sheet__action lg-sheet__action--danger" data-lg-sheet-close>还原网络设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部标签栏：厚玻璃悬浮岛 -->
+  <nav class="lg-tabbar" aria-label="底部导航">
+    <button type="button" class="lg-tabbar__item lg-tabbar__item--active" role="tab" aria-selected="true">
+      <svg class="lg-tabbar__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.5V21h5v-6h4v6h5V9.5" />
+      </svg>
+      首页
+    </button>
+    <button type="button" class="lg-tabbar__item" role="tab" aria-selected="false">
+      <svg class="lg-tabbar__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m14.8 9.2-1.9 4.7-4.7 1.9 1.9-4.7z" />
+      </svg>
+      发现
+    </button>
+    <button type="button" class="lg-tabbar__item" role="tab" aria-selected="false">
+      <svg class="lg-tabbar__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H3.8l2.1-3.2A8.5 8.5 0 1 1 21 11.5z" />
+      </svg>
+      消息
+    </button>
+    <button type="button" class="lg-tabbar__item" role="tab" aria-selected="false">
+      <svg class="lg-tabbar__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5" />
+      </svg>
+      我的
+    </button>
+  </nav>
+
+  <!-- 通知容器 -->
+  <div class="lg-toast-stack" aria-live="polite"></div>
+
+  <script src="../dist/liquid-glass.js"></script>
+</body>
+</html>

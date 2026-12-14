@@ -1,0 +1,74 @@
+/**
+ * 标签页组件
+ * 结构：.lg-tabs > .lg-tabs__list[role=tablist] > .lg-tabs__item[role=tab]
+ *       + .lg-tabs__indicator（液态玻璃滑块指示器）
+ * 动效：激活指示器以 FLIP 方式弹簧滑动至目标位置（JS tabs 模块驱动）
+ */
+
+.lg-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-3);
+}
+
+.lg-tabs__list {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--lg-radius-full);
+  background: color-mix(in srgb, var(--lg-color-surface) 34%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, calc(var(--lg-inner-highlight) * 0.7));
+}
+
+.lg-tabs__item {
+  position: relative;
+  z-index: 1;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--lg-radius-full);
+  background: transparent;
+  color: var(--lg-color-text-secondary);
+  font: inherit;
+  font-size: var(--lg-font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--lg-duration-fast) var(--lg-ease-standard);
+}
+.lg-tabs__item:hover {
+  color: var(--lg-color-text);
+}
+
+/* 液态玻璃指示器：位置由 JS 以 transform 写入 */
+.lg-tabs__indicator {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: var(--lg-radius-full);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 100%),
+    var(--lg-color-surface);
+  border: 1px solid rgba(255, 255, 255, calc(var(--lg-edge-light) * 1.2));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    0 4px 14px -4px rgba(var(--lg-shadow-color), calc(var(--lg-shadow-strength) * 1.4));
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.lg-tabs__item--active {
+  color: var(--lg-color-accent);
+}
+
+.lg-tabs__panel {
+  padding: var(--lg-space-4);
+  border-radius: var(--lg-radius-md);
+  color: var(--lg-color-text-secondary);
+  font-size: var(--lg-font-size-sm);
+}

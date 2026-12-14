@@ -1,0 +1,47 @@
+/**
+ * 骨架屏组件
+ * 结构：.lg-skeleton（以行内 style 指定宽高，或使用 --text/--circle 变体）
+ * 玻璃底色上滑动高光，暗示加载进行中；减动效下静止。
+ */
+
+.lg-skeleton {
+  display: block;
+  border-radius: var(--lg-radius-xs);
+  background:
+    linear-gradient(
+      100deg,
+      var(--lg-skeleton-base) 30%,
+      var(--lg-skeleton-shine) 50%,
+      var(--lg-skeleton-base) 70%
+    );
+  background-size: 220% 100%;
+  animation: lg-skeleton-slide 1.6s var(--lg-ease-in-out) infinite;
+}
+
+/* 文本行：整行占满，行间距由父级控制 */
+.lg-skeleton--text {
+  height: 14px;
+  width: 100%;
+  border-radius: 7px;
+}
+
+/* 圆形：头像占位 */
+.lg-skeleton--circle {
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+/* 缩略图占位 */
+.lg-skeleton--thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--lg-radius-sm);
+}
+
+@keyframes lg-skeleton-slide {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}

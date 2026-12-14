@@ -1,0 +1,111 @@
+/**
+ * 主题层：浅色 / 深色双主题与强调色预设
+ * 通过根元素 data-theme="light|dark" 切换，JS 主题模块负责持久化与跟随系统。
+ * 组件层只消费 --lg-color-* 与材质令牌，切换主题无需改动组件样式。
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 页面与表面 */
+  --lg-color-bg: #edf0f5;
+  --lg-color-surface: #ffffff;
+  --lg-color-text: #17181c;
+  --lg-color-text-secondary: rgba(28, 30, 38, 0.62);
+
+  /* 强调色与反色文字 */
+  --lg-color-accent: #0a84ff;
+  --lg-color-accent-soft: rgba(10, 132, 255, 0.16);
+  --lg-color-accent-contrast: #ffffff;
+
+  /* 语义色 */
+  --lg-color-danger: #e5484d;
+  --lg-color-success: #2fb358;
+  --lg-color-warning: #f5a524;
+
+  /* 凹槽控件填充与骨架屏：浅色用墨色薄染在白卡面上形成边界 */
+  --lg-field-fill: rgba(15, 23, 42, 0.055);
+  --lg-skeleton-base: rgba(51, 65, 85, 0.16);
+  --lg-skeleton-shine: rgba(51, 65, 85, 0.05);
+
+  /* 玻璃色调：浅色主题玻璃更亮、边缘更锐利 */
+  --lg-glass-tint: 0.12;
+  --lg-edge-light: 0.55;
+  --lg-inner-highlight: 0.6;
+  --lg-specular-strength: 0.42;
+  --lg-shadow-color: 30, 41, 59;
+  --lg-shadow-strength: 0.18;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --lg-color-bg: #0c0e13;
+  --lg-color-surface: #161a22;
+  --lg-color-text: #f4f5f7;
+  --lg-color-text-secondary: rgba(228, 232, 240, 0.6);
+
+  --lg-color-accent: #409cff;
+  --lg-color-accent-soft: rgba(64, 156, 255, 0.2);
+  --lg-color-accent-contrast: #ffffff;
+
+  --lg-color-danger: #ff6369;
+  --lg-color-success: #3dd68c;
+  --lg-color-warning: #ffb224;
+
+  /* 深色凹槽与骨架屏：用白色微染在暗卡面上提亮 */
+  --lg-field-fill: rgba(255, 255, 255, 0.06);
+  --lg-skeleton-base: rgba(255, 255, 255, 0.09);
+  --lg-skeleton-shine: rgba(255, 255, 255, 0.18);
+
+  /* 深色玻璃：薄染更低、边缘收敛、阴影更深 */
+  --lg-glass-tint: 0.07;
+  --lg-edge-light: 0.24;
+  --lg-inner-highlight: 0.3;
+  --lg-specular-strength: 0.34;
+  --lg-shadow-color: 0, 0, 0;
+  --lg-shadow-strength: 0.45;
+}
+
+/* ===== 强调色预设（根元素 data-accent 切换） ===== */
+[data-accent="violet"] {
+  --lg-color-accent: #7c5cff;
+  --lg-color-accent-soft: rgba(124, 92, 255, 0.18);
+}
+[data-accent="teal"] {
+  --lg-color-accent: #0fb5a7;
+  --lg-color-accent-soft: rgba(15, 181, 167, 0.18);
+}
+[data-accent="rose"] {
+  --lg-color-accent: #f0508c;
+  --lg-color-accent-soft: rgba(240, 80, 140, 0.18);
+}
+
+/* ===== 基础排版 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: var(--lg-font-size-md);
+  line-height: 1.5;
+  color: var(--lg-color-text);
+  background-color: var(--lg-color-bg);
+  transition:
+    color var(--lg-duration-base) var(--lg-ease-standard),
+    background-color var(--lg-duration-base) var(--lg-ease-standard);
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}

@@ -1,0 +1,72 @@
+/**
+ * 自动补全组件
+ * 结构：.lg-autocomplete > input.lg-input.lg-autocomplete__input + .lg-autocomplete__menu
+ * 菜单为悬浮玻璃面板，--open 时展开；项 __item--active 为键盘高亮态，
+ * 展开与键盘导航由 autocomplete.js 维护。
+ */
+
+.lg-autocomplete {
+  position: relative;
+}
+
+.lg-autocomplete__input {
+  width: 100%;
+}
+
+.lg-autocomplete__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: var(--lg-space-1);
+  border-radius: var(--lg-radius-sm);
+  background: color-mix(in srgb, var(--lg-color-surface) 76%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, var(--lg-edge-light));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, var(--lg-inner-highlight)),
+    0 24px 56px -24px rgba(var(--lg-shadow-color), calc(var(--lg-shadow-strength) * 1.2));
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition:
+    opacity var(--lg-duration-fast) var(--lg-ease-out),
+    transform var(--lg-duration-base) var(--lg-spring-base);
+}
+
+.lg-autocomplete--open .lg-autocomplete__menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.lg-autocomplete__item {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-2);
+  width: 100%;
+  padding: var(--lg-space-2) var(--lg-space-3);
+  border: 0;
+  border-radius: var(--lg-radius-xs);
+  background: transparent;
+  color: var(--lg-color-text);
+  font: inherit;
+  font-size: var(--lg-font-size-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lg-autocomplete__item--active,
+.lg-autocomplete__item:hover {
+  background: var(--lg-color-accent-soft);
+  color: var(--lg-color-accent);
+}
+
+.lg-autocomplete__item mark {
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}

@@ -1,0 +1,64 @@
+/**
+ * 可访问性层：键盘焦点环、减动效降级、读屏工具类、触控目标
+ * 减动效双通道：系统偏好 prefers-reduced-motion 与 JS 标记 [data-lg-reduced="true"]，
+ * 任一生效即关闭全部过渡与动画（含装饰动画），JS 弹簧引擎同样读取该状态。
+ */
+
+/* ===== 键盘焦点环：玻璃面上的高对比焦点指示 ===== */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--lg-color-accent);
+  outline-offset: 2px;
+}
+
+/* 仅读屏可见 */
+.lg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== 减动效：系统偏好通道 ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== 减动效：JS 标记通道（与系统偏好等效，供应用内开关） ===== */
+[data-lg-reduced="true"] *,
+[data-lg-reduced="true"] *::before,
+[data-lg-reduced="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ===== 触控目标：粗指针设备（手机、平板）最小 44px ===== */
+@media (pointer: coarse) {
+  .lg-button,
+  .lg-tabs__item,
+  .lg-segmented__option,
+  .lg-tabbar__item,
+  .lg-switch,
+  .lg-navbar__link,
+  .lg-navbar__toggle,
+  .lg-modal__close,
+  .lg-input {
+    min-height: var(--lg-touch-target);
+  }
+  .lg-button--sm {
+    min-height: 38px;
+  }
+}

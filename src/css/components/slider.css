@@ -1,0 +1,109 @@
+/**
+ * 滑块组件
+ * 结构：.lg-slider > .lg-slider__head（标签+数值）+ .lg-slider__track（原生 range 改造）
+ *       + .lg-slider__fill（已填充液轨）+ .lg-slider__thumb（液滴拨头，JS 定位）
+ * 动效：填充轨宽度过渡 + 拨头弹簧缩放；键盘方向键可调（原生 range 能力）
+ */
+
+.lg-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-2);
+}
+
+.lg-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.lg-slider__label {
+  font-size: var(--lg-font-size-sm);
+  font-weight: 600;
+  color: var(--lg-color-text-secondary);
+}
+
+.lg-slider__value {
+  font-size: var(--lg-font-size-sm);
+  font-weight: 700;
+  color: var(--lg-color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-slider__track {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+/* 原生 range：透明化接管交互，保留键盘与触控能力 */
+.lg-slider__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 液轨底槽 */
+.lg-slider__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-radius: var(--lg-radius-full);
+  background: color-mix(in srgb, var(--lg-color-text) 14%, transparent);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+/* 已填充液轨：宽度由 JS 按数值写入 */
+.lg-slider__fill {
+  position: absolute;
+  left: 0;
+  height: 7px;
+  width: 50%;
+  border-radius: var(--lg-radius-full);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--lg-color-accent) 65%, transparent),
+    var(--lg-color-accent)
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 0 12px -2px color-mix(in srgb, var(--lg-color-accent) 60%, transparent);
+  pointer-events: none;
+  transition: width var(--lg-duration-fast) var(--lg-ease-out);
+}
+
+/* 液滴拨头：位置由 JS 写入 left */
+.lg-slider__thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #ffffff 0%, #eef1f6 62%, #dfe3ea 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition:
+    left var(--lg-duration-fast) var(--lg-ease-out),
+    scale var(--lg-duration-fast) var(--lg-spring-fast);
+}
+.lg-slider__track:hover .lg-slider__thumb {
+  scale: 1.12;
+}
+.lg-slider__input:active ~ .lg-slider__thumb,
+.lg-slider__input:focus-visible ~ .lg-slider__thumb {
+  scale: 1.2;
+}
