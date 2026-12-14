@@ -48,7 +48,7 @@ const read = (p) => readFileSync(p, 'utf8');
 function banner(kind) {
   return [
     '/* ============================================================',
-    ` * liquid-glass-ui v1.1.0 — ${kind}`,
+    ` * liquid-glass-ui v1.1.1 — ${kind}`,
     ' * iOS 液态玻璃动效 UI 组件库（构建产物，由 build.mjs 生成）',
     ' * ============================================================ */',
   ].join('\n');

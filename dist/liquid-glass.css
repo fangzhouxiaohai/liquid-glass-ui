@@ -1,5 +1,5 @@
 /* ============================================================
- * liquid-glass-ui v1.1.0 — CSS
+ * liquid-glass-ui v1.1.1 — CSS
  * iOS 液态玻璃动效 UI 组件库（构建产物，由 build.mjs 生成）
  * ============================================================ */
 
@@ -1391,9 +1391,15 @@ textarea.lg-input {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* 轨道与拨块以按钮垂直中线为基准居中，
+   触控设备 min-height 扩大按钮热区时视觉比例不被撑变 */
 .lg-switch__track {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--lg-switch-h);
+  transform: translateY(-50%);
   border-radius: var(--lg-radius-full);
   background: color-mix(in srgb, var(--lg-color-text) 16%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(150%);
@@ -1407,8 +1413,9 @@ textarea.lg-input {
 
 .lg-switch__thumb {
   position: absolute;
-  top: 2.5px;
+  top: 50%;
   left: 2.5px;
+  margin-top: calc((var(--lg-switch-h) - 5px) / -2);
   width: calc(var(--lg-switch-h) - 5px);
   height: calc(var(--lg-switch-h) - 5px);
   border-radius: 50%;

@@ -442,6 +442,21 @@ async function main() {
       for (const [k, v] of Object.entries(counts)) assert(v > 0, `缺少移动端组件 .lg-${k}`);
     });
 
+    await check('移动端开关：热区扩至 44px 且轨道/拨块保持居中不错位', async () => {
+      const geo = await mpage.evaluate(() => {
+        const sw = document.querySelector('.lg-switch');
+        const track = sw.querySelector('.lg-switch__track');
+        const thumb = sw.querySelector('.lg-switch__thumb');
+        const b = sw.getBoundingClientRect();
+        const t = track.getBoundingClientRect();
+        const th = thumb.getBoundingClientRect();
+        return { bh: b.height, th: t.height, tCy: t.y + t.height / 2, thCy: th.y + th.height / 2 };
+      });
+      assert(geo.bh >= 44, `按钮触控高度不足 44px：${geo.bh}`);
+      assert(Math.abs(geo.th - 31) < 1, `轨道被撑变，高度应为 31px：${geo.th}`);
+      assert(Math.abs(geo.tCy - geo.thCy) <= 1, `拨块与轨道垂直中线偏移 ${Math.abs(geo.tCy - geo.thCy).toFixed(1)}px`);
+    });
+
     await check('底部标签栏：点击切换激活项', async () => {
       const items = mpage.locator('.lg-tabbar__item');
       assert(await items.count() >= 3, '底部标签栏项不足');
