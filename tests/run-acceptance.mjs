@@ -489,6 +489,20 @@ async function main() {
       assert(ok, 'window.LiquidGlass 未挂载或缺少 version');
     });
 
+    await check('移动端弹窗关闭按钮：保持 32px 圆形且伪元素热区扩至 44px', async () => {
+      await mpage.goto(`${BASE}/demos/components.html`, { waitUntil: 'networkidle' });
+      await mpage.click('[data-lg-modal-open]');
+      await mpage.waitForSelector('.lg-modal[data-open="true"]', { timeout: 3000 });
+      const geo = await mpage.evaluate(() => {
+        const btn = document.querySelector('.lg-modal__close');
+        const r = btn.getBoundingClientRect();
+        const after = getComputedStyle(btn, '::after');
+        return { w: +r.width.toFixed(1), h: +r.height.toFixed(1), ah: parseFloat(after.height) };
+      });
+      assert(Math.abs(geo.w - 32) < 1 && Math.abs(geo.h - 32) < 1, `关闭按钮非圆形：${geo.w}×${geo.h}`);
+      assert(geo.ah >= 44, `关闭按钮触控热区不足 44px：${geo.ah}`);
+    });
+
     await check('移动端页控制台零错误', async () => {
       assert(mobileErrors.length === 0, mobileErrors.join('；'));
     });

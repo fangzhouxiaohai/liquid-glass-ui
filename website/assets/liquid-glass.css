@@ -1,5 +1,5 @@
 /* ============================================================
- * liquid-glass-ui v1.1.1 — CSS
+ * liquid-glass-ui v1.1.2 — CSS
  * iOS 液态玻璃动效 UI 组件库（构建产物，由 build.mjs 生成）
  * ============================================================ */
 
@@ -476,13 +476,28 @@ h1, h2, h3, h4, p {
   .lg-tabbar__item,
   .lg-switch,
   .lg-navbar__link,
-  .lg-navbar__toggle,
-  .lg-modal__close,
   .lg-input {
     min-height: var(--lg-touch-target);
   }
   .lg-button--sm {
     min-height: 38px;
+  }
+  /* 固定尺寸图标按钮（圆形关闭钮、方形菜单钮）：
+     不用 min-height 撑高以免视觉变形，改由 ::after 伪元素向外扩出 44px 热区 */
+  .lg-navbar__toggle,
+  .lg-modal__close {
+    min-height: 0;
+    position: relative;
+  }
+  .lg-navbar__toggle::after,
+  .lg-modal__close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--lg-touch-target);
+    height: var(--lg-touch-target);
+    transform: translate(-50%, -50%);
   }
 }
 
